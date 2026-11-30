@@ -23,7 +23,6 @@ export const SearchPage = () => {
         handleSearch,
         handleGenreChange,
         handlePageChange,
-        onFavoriteClick,
     } = useSearchPage();
 
     const renderContent = () => {
@@ -57,7 +56,7 @@ export const SearchPage = () => {
                     renderCard={(show) => (
                         <TvShowCard
                             card={show}
-                            favoriteAction={<SearchFavoriteButton show={show} onClick={onFavoriteClick} />}
+                            favoriteAction={<SearchFavoriteButton show={show} />}
                         />
                     )}
                 />

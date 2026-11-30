@@ -3,7 +3,6 @@ import {useLayoutEffect, useMemo} from 'react';
 import debounce from 'debounce';
 
 import type {SearchQuery} from '~/api';
-import {toggleFavoriteWithToast} from '../../handlers/updateFavoriteWithToast';
 import {useSearchPageParams} from './useSearchPageParams';
 import {useSearchLocation} from './useSearchLocation';
 import {useShowSearch} from './useShowSearch';
@@ -78,7 +77,6 @@ export const useSearchPage = () => {
         isLoading: isLoading ?? (shouldLoadByLocation && Boolean(q)),
         result,
         hasMatches: (result?.totalCount ?? 0) > 0,
-        onFavoriteClick: toggleFavoriteWithToast,
         selectedGenre: genre,
         searchHint: 'Results update automatically.',
         handleSearch,

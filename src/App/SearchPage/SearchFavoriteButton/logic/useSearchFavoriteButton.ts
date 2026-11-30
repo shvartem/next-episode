@@ -1,42 +1,44 @@
-import {useId, useState} from 'react';
+import {useId, useOptimistic, useTransition} from 'react';
 import {createPath, useLocation} from 'react-router';
+import {toggleFavoriteWithToast} from '../../../handlers/updateFavoriteWithToast';
 import type {Props} from '../types';
 import {useFavoritesStore} from '~/stores/favoritesStore';
 import {useSessionStore} from '~/stores/sessionStore';
 
 export const useSearchFavoriteButton = (props: Props) => {
-    const {show, onClick} = props;
-    const [isUpdating, setIsUpdating] = useState(false);
-    const loginPromptId = useId();
+    const {show} = props;
+
     const loginState = {returnTo: createPath(useLocation())};
 
-    const isFavorite = useFavoritesStore((state) => state.items?.some((item) => item.id === show.id) ?? false);
+    const loginPromptId = useId();
 
     const isLoggedIn = useSessionStore((state) => state.session !== null);
+    const isFavorite = useFavoritesStore((state) => state.items?.some((item) => item.id === show.id) ?? false);
 
-    const areFavoritesLoaded = useFavoritesStore((state) => state.items !== null);
+    const [isUpdating, startTransition] = useTransition();
+    const [isOptimisticFavorite, setIsOptimisticFavorite] = useOptimistic(isFavorite);
 
-    const handleFavoriteClick = async () => {
-        if (isUpdating || !isLoggedIn || !areFavoritesLoaded) {
+    const isFavoritesLoaded = useFavoritesStore((state) => state.items !== null);
+
+    const handleFavoriteClick = () => {
+        if (isUpdating || !isLoggedIn || !isFavoritesLoaded) {
             return;
         }
 
-        setIsUpdating(true);
+        startTransition(async () => {
+            setIsOptimisticFavorite(!isFavorite);
 
-        try {
-            await onClick(show);
-        } finally {
-            setIsUpdating(false);
-        }
+            await toggleFavoriteWithToast(show);
+        });
     };
 
     return {
         favoriteLabel: isLoggedIn ? `Favorite ${show.name}` : 'Log in to add favorites',
-        isFavorite,
-        favoritePressed: isLoggedIn ? isFavorite : undefined,
         favoriteLoginPromptId: isLoggedIn ? undefined : loginPromptId,
+        favoritePressed: isLoggedIn ? isOptimisticFavorite : undefined,
+        isFavorite: isOptimisticFavorite,
+        isFavoriteDisabled: isLoggedIn && (!isFavoritesLoaded || isUpdating),
         loginState,
-        isFavoriteDisabled: isLoggedIn && (!areFavoritesLoaded || isUpdating),
         handleFavoriteClick,
     };
 };

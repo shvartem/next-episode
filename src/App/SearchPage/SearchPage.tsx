@@ -13,7 +13,16 @@ import styles from './SearchPage.module.css';
 
 export const SearchPage = () => {
     const {
-        search, error, isLoading, result, hasMatches, searchHint, selectedGenre, handleSearch, handleGenreChange, handlePageChange,
+        search,
+        error,
+        isLoading,
+        result,
+        hasMatches,
+        searchHint,
+        selectedGenre,
+        handleSearch,
+        handleGenreChange,
+        handlePageChange,
         onFavoriteClick,
     } = useSearchPage();
 
@@ -31,16 +40,20 @@ export const SearchPage = () => {
                 <TvShowsCollection
                     className={styles.results}
                     list={result.items}
-                    controls={hasMatches && (
-                        <GenreFilter
-                            genres={result.genres}
-                            totalCount={result.totalCount}
-                            selectedGenre={selectedGenre}
-                            onChange={handleGenreChange}
-                        />
-                    )}
+                    controls={
+                        hasMatches && (
+                            <GenreFilter
+                                genres={result.genres}
+                                totalCount={result.totalCount}
+                                selectedGenre={selectedGenre}
+                                onChange={handleGenreChange}
+                            />
+                        )
+                    }
                     emptyState={<EmptyList />}
-                    pagination={<Pagination page={result.page} pagesCount={result.pagesCount} onChange={handlePageChange} />}
+                    pagination={
+                        <Pagination page={result.page} pagesCount={result.pagesCount} onChange={handlePageChange} />
+                    }
                     renderCard={(show) => (
                         <TvShowCard
                             card={show}

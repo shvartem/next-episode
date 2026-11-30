@@ -3,43 +3,9 @@ import type {SearchQuery} from '~/api';
 import type {SearchResponse} from '../types';
 import {searchShows} from './tasks/searchShows';
 
-export const useShowSearch = ({q, genre, page}: SearchQuery, shouldLoadLocation: boolean) => {
+export const useShowSearch = ({q, genre, page}: SearchQuery) => {
     const [response, setResponse] = useState<SearchResponse | null>(null);
     const request = useRef<AbortController | null>(null);
-
-    const load = useCallback(async (nextQuery: SearchQuery): Promise<SearchResponse | undefined> => {
-        request.current?.abort();
-
-        const controller = new AbortController();
-        request.current = controller;
-        const [error, result] = await searchShows(nextQuery, controller.signal);
-
-        if (controller.signal.aborted) {
-            return;
-        }
-
-        return error === null
-            ? {query: nextQuery, result, isLoading: false}
-            : {query: nextQuery, error: error.message, isLoading: false};
-    }, []);
-
-    useEffect(() => {
-        if (!shouldLoadLocation) {
-            return;
-        }
-
-        if (!q) {
-            request.current?.abort();
-
-            return;
-        }
-
-        load({q, genre, page}).then((nextResponse) => {
-            if (nextResponse) {
-                setResponse(nextResponse);
-            }
-        });
-    }, [q, genre, page, shouldLoadLocation, load]);
 
     useEffect(() => {
         return () => {
@@ -47,29 +13,47 @@ export const useShowSearch = ({q, genre, page}: SearchQuery, shouldLoadLocation:
         };
     }, []);
 
-    const runSearch = async (nextQuery: SearchQuery) => {
-        if (!nextQuery.q) {
+    const clearSearch = useCallback(() => {
+        request.current?.abort();
+        request.current = null;
+        setResponse(null);
+    }, []);
+
+    const runSearch = useCallback(
+        async (nextQuery: SearchQuery) => {
+            if (!nextQuery.q) {
+                clearSearch();
+
+                return;
+            }
+
             request.current?.abort();
-            setResponse(null);
 
-            return;
-        }
+            const controller = new AbortController();
+            request.current = controller;
+            setResponse({query: nextQuery, isLoading: true});
 
-        setResponse({query: nextQuery, isLoading: true});
-        const nextResponse = await load(nextQuery);
+            const [error, result] = await searchShows(nextQuery, controller.signal);
 
-        if (nextResponse) {
-            setResponse(nextResponse);
-        }
-    };
+            if (controller.signal.aborted) {
+                return;
+            }
+
+            setResponse(error === null
+                ? {query: nextQuery, result, isLoading: false}
+                : {query: nextQuery, error: error.message, isLoading: false});
+        },
+        [clearSearch],
+    );
 
     const currentResponse =
         response?.query.q === q && response.query.genre === genre && response.query.page === page ? response : null;
 
     return {
         runSearch,
+        clearSearch,
         error: currentResponse?.error,
-        isLoading: currentResponse?.isLoading ?? (shouldLoadLocation && Boolean(q)),
+        isLoading: currentResponse?.isLoading,
         result: currentResponse?.result,
     };
 };

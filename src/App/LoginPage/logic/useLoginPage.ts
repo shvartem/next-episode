@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import type {FormEvent} from 'react';
 import {matchPath, parsePath, useLocation} from 'react-router';
-import {useSessionStore} from '~/App/hooks/useSessionStore';
+import {useSessionStore} from '~/stores/sessionStore';
 import {login} from '~/tasks/login';
 
 export function useLoginPage() {

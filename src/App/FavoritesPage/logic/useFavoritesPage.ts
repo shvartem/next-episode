@@ -2,8 +2,8 @@ import {useState} from 'react';
 import {createPath, useLocation} from 'react-router';
 
 import {toggleFavoriteWithToast} from '../../handlers/updateFavoriteWithToast';
-import {useSessionStore} from '~/App/hooks/useSessionStore';
-import {useFavoritesStore} from '~/App/hooks/useFavoritesStore';
+import {useSessionStore} from '~/stores/sessionStore';
+import {useFavoritesStore} from '~/stores/favoritesStore';
 
 export const useFavoritesPage = () => {
     const loginState = {returnTo: createPath(useLocation())};

@@ -1,4 +1,4 @@
-import {createStore} from 'zustand/vanilla';
+import {create} from 'zustand';
 import type {Show} from '~/api';
 
 export interface FavoritesState {
@@ -6,7 +6,7 @@ export interface FavoritesState {
     loadFailed: boolean;
 }
 
-export const favoritesStore = createStore<FavoritesState>(() => ({
+export const useFavoritesStore = create<FavoritesState>(() => ({
     items: null,
     loadFailed: false,
 }));

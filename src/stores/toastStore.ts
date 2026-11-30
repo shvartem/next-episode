@@ -1,4 +1,4 @@
-import {createStore} from 'zustand/vanilla';
+import {create} from 'zustand';
 
 export type ToastTone = 'neutral' | 'success' | 'warning';
 
@@ -11,4 +11,6 @@ export interface ToastState {
     toast: Toast | null;
 }
 
-export const toastStore = createStore<ToastState>(() => ({toast: null}));
+export const useToastStore = create<ToastState>(() => ({
+    toast: null,
+}));

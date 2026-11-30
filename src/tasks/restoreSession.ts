@@ -1,5 +1,5 @@
 import {sessionRepository} from '~/api';
-import {sessionStore} from '~/stores/sessionStore';
+import {useSessionStore} from '~/stores/sessionStore';
 import {SESSION_TOKEN_KEY} from './login';
 
 export async function restoreSession() {
@@ -13,7 +13,7 @@ export async function restoreSession() {
         const session = await sessionRepository.get(token);
 
         if (sessionStorage.getItem(SESSION_TOKEN_KEY) === token) {
-            sessionStore.setState({session});
+            useSessionStore.setState({session});
         }
     } catch {
         // Keep the app available for browsing if the session cannot be restored.

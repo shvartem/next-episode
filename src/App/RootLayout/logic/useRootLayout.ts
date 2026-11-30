@@ -3,8 +3,8 @@ import {createPath, matchPath, useLocation} from 'react-router';
 import {logout} from '~/tasks/logout';
 import {toastNotify} from '~/tasks/toastNotify';
 import {loadFavorites} from './tasks/loadFavorites';
-import {useFavoritesStore} from '~/App/hooks/useFavoritesStore';
-import {useSessionStore} from '~/App/hooks/useSessionStore';
+import {useFavoritesStore} from '~/stores/favoritesStore';
+import {useSessionStore} from '~/stores/sessionStore';
 
 export const useRootLayout = () => {
     const location = useLocation();

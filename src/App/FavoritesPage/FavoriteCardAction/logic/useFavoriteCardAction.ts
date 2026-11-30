@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {useFavoritesStore} from '~/App/hooks/useFavoritesStore';
+import {useFavoritesStore} from '~/stores/favoritesStore';
 import type {Props} from '../types';
 
 export const useFavoriteCardAction = ({show, onClick}: Props) => {

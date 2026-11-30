@@ -1,8 +1,8 @@
 import {useId, useState} from 'react';
 import {createPath, useLocation} from 'react-router';
 import type {Props} from '../types';
-import {useFavoritesStore} from '~/App/hooks/useFavoritesStore';
-import {useSessionStore} from '~/App/hooks/useSessionStore';
+import {useFavoritesStore} from '~/stores/favoritesStore';
+import {useSessionStore} from '~/stores/sessionStore';
 
 export const useSearchFavoriteButton = (props: Props) => {
     const {show, onClick} = props;

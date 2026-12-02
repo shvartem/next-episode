@@ -1,9 +1,9 @@
-import {sessionRepository} from '~/api';
+import {sessionRepository} from '~/lib/backend';
+import {sessionTokenStorage} from '~/lib/sessionStorage';
 import {useSessionStore} from '~/stores/sessionStore';
-import {SESSION_TOKEN_KEY} from './login';
 
 export async function restoreSession() {
-    const token = sessionStorage.getItem(SESSION_TOKEN_KEY);
+    const token = sessionTokenStorage.get();
 
     if (!token) {
         return;
@@ -12,7 +12,7 @@ export async function restoreSession() {
     try {
         const session = await sessionRepository.get(token);
 
-        if (sessionStorage.getItem(SESSION_TOKEN_KEY) === token) {
+        if (sessionTokenStorage.get() === token) {
             useSessionStore.setState({session});
         }
     } catch {

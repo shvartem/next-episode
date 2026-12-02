@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {createPath, matchPath, useLocation} from 'react-router';
-import {logout} from '~/tasks/logout';
+import {logout} from '~/tasks/session/logout';
 import {toastNotify} from '~/tasks/toastNotify';
 import {loadFavorites} from './tasks/loadFavorites';
 import {useFavoritesStore} from '~/stores/favoritesStore';

@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
-import type {SearchQuery} from '~/api';
+import type {SearchQuery} from '../../../../shared/shows';
 import type {SearchResponse} from '../types';
 import {searchShows} from './tasks/searchShows';
 

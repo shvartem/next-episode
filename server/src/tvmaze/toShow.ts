@@ -14,6 +14,7 @@ export function toShow(show: TvMazeShow): Show {
         type: show.type,
         language: show.language,
         channel: (show.network ?? show.webChannel)?.name ?? null,
+        premiereCountry: show.network?.country?.name ?? show.webChannel?.country?.name ?? show.dvdCountry?.name ?? null,
         summary: show.summary,
     };
 }

@@ -1,0 +1,119 @@
+.root {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid #605897;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #312552, #181425 70%);
+  color: #f9f5ff;
+  text-align: left;
+
+  @media (max-width: 600px) {
+    --poster-width: 240px;
+    flex-direction: column;
+  }
+}
+
+.artwork {
+  position: relative;
+  flex-shrink: 0;
+  max-width: 100%;
+  display: grid;
+  place-items: center;
+  width: var(--poster-width, 200px);
+  aspect-ratio: 210 / 295;
+  min-width: 0;
+  border-radius: 12px;
+  background: #48376c;
+  box-shadow: 0 8px 20px #100c1c80;
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.favoriteAction {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  max-inline-size: min(112px, calc(100% - 16px));
+
+  > button[type='button'] {
+    max-inline-size: 100%;
+    border-color: rgb(255 255 255 / 25%);
+    background: rgb(20 16 30 / 55%);
+    color: #fff;
+
+    &[aria-pressed='true'] {
+      color: #ffd46b;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #ffd46b;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+
+  a {
+    color: inherit;
+    text-decoration-color: #bc9ffa;
+  }
+}
+
+.details,
+.rating,
+.summary {
+  margin: 0;
+}
+
+.details {
+  color: #e2d6f3;
+  font-size: 15px;
+}
+
+.rating {
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: #ffd46b;
+  color: #3a2505;
+  font-weight: 700;
+}
+
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.genre {
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #48376c;
+  font-size: 14px;
+}

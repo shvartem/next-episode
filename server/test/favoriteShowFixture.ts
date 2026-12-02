@@ -10,7 +10,13 @@ export const show = {
     type: 'Scripted',
     language: 'English',
     channel: 'Example channel',
+    premiereCountry: 'Canada',
     summary: null,
 };
-const {posterUrl, channel, rating, ...tvMazeFields} = show;
-export const tvMazeShow = {...tvMazeFields, image: posterUrl, network: {name: channel}, rating: {average: rating}};
+const {posterUrl, channel, premiereCountry, rating, ...tvMazeFields} = show;
+export const tvMazeShow = {
+    ...tvMazeFields,
+    image: posterUrl,
+    network: {name: channel, country: {name: premiereCountry}},
+    rating: {average: rating},
+};

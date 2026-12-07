@@ -1,3 +1,3 @@
-import {useSettingsStore} from '~/stores/settingsStore';
+import {useFeatureFlag} from '~/lib/backend';
 
-export const useTvShowCard = () => useSettingsStore((state) => state.isNewCardDesign);
+export const useTvShowCard = () => useFeatureFlag('isNewCardDesign');

@@ -3,7 +3,9 @@ import {useSettingsDialog} from './logic/useSettingsDialog';
 import styles from './SettingsDialog.module.css';
 
 export const SettingsDialog = () => {
-    const {dialogRef, dialogId, titleId, openSettings, isNewCardDesign, handleCardDesignChange} = useSettingsDialog();
+    const {
+        dialogRef, dialogId, titleId, openSettings, isNewCardDesign, isSaving, hasSaveError, handleCardDesignChange,
+    } = useSettingsDialog();
 
     return (
         <>
@@ -21,10 +23,20 @@ export const SettingsDialog = () => {
             <dialog id={dialogId} ref={dialogRef} aria-labelledby={titleId} className={styles.dialog}>
                 <h2 id={titleId} className={styles.title}>Settings</h2>
 
-                <label className={styles.cardDesignToggle}>
-                    <input type="checkbox" checked={isNewCardDesign} onChange={handleCardDesignChange} />
-                    New card design
+                <label className={styles.cardDesign}>
+                    <span>New card design</span>
+
+                    <input
+                        className={styles.switch}
+                        type="checkbox"
+                        role="switch"
+                        checked={isNewCardDesign}
+                        disabled={isSaving}
+                        onChange={handleCardDesignChange}
+                    />
                 </label>
+
+                {hasSaveError && <p role="alert">Could not update the card design. Try again.</p>}
 
                 <form method="dialog" className={styles.actions}>
                     <button type="submit">Close</button>

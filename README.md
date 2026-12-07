@@ -51,7 +51,7 @@ Email используется как идентификатор без пров
 `GET /api/feature-flags` возвращает текущие значения всех флагов.
 Чтобы изменить флаг из браузера, запустите локальный API командой
 `npm run start:api` и откройте
-`http://localhost:3001/api/feature-flags/isNewCardDesign?enabled=true`.
+`http://localhost:3001/api/feature-flags/set/isNewCardDesign?enabled=true`.
 Для выключения укажите `enabled=false`. Запись доступна через loopback-адрес.
 Значения хранятся в памяти процесса и сбрасываются при перезапуске.
 

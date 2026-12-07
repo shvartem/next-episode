@@ -31,15 +31,52 @@
   margin: 0 0 16px;
 }
 
-.cardDesignToggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-}
-
 .actions {
   display: flex;
   justify-content: flex-end;
   margin-top: 24px;
+}
+
+.cardDesign {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.switch {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  background: var(--bg);
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--text);
+  }
+
+  &:checked {
+    justify-content: flex-end;
+    border-color: AccentColor;
+    background: AccentColor;
+
+    &::before {
+      background: AccentColorText;
+    }
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.55;
+  }
 }

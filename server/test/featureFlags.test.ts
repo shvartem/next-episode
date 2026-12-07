@@ -4,7 +4,7 @@ import {createFeatureFlagsStore} from '../src/featureFlags/featureFlagsStore.ts'
 import {setupTestServer} from './setupTestServer.ts';
 
 const apiUrl = setupTestServer();
-const flagUrl = (query = '?enabled=true') => apiUrl('/feature-flags/isNewCardDesign' + query);
+const flagUrl = (query = '?enabled=true') => apiUrl('/feature-flags/set/isNewCardDesign' + query);
 
 test('flags are independent and subscribers receive only actual changes', () => {
     const store = createFeatureFlagsStore({first: false, second: true});
@@ -32,7 +32,7 @@ test('invalid, cross-site and HEAD requests leave flags unchanged', async () => 
         assert.equal((await fetch(flagUrl(query))).status, 400);
     }
 
-    assert.equal((await fetch(apiUrl('/feature-flags/toString?enabled=true'))).status, 404);
+    assert.equal((await fetch(apiUrl('/feature-flags/set/toString?enabled=true'))).status, 404);
     assert.equal((await fetch(flagUrl(), {method: 'HEAD'})).status, 405);
     assert.equal((await fetch(flagUrl(), {headers: {'Sec-Fetch-Site': 'cross-site'}})).status, 403);
     assert.equal((await fetch(flagUrl(), {headers: {'Sec-Purpose': 'prefetch'}})).status, 403);

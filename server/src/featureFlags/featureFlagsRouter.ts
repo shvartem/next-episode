@@ -31,7 +31,7 @@ featureFlagsRouter.route('/events')
     .head((_req, res) => res.type('text/event-stream').end())
     .get(streamFeatureFlags);
 
-featureFlagsRouter.route('/:name')
+featureFlagsRouter.route(['/set/:name', '/:name'])
     .head((_req, res) => res.set('Allow', 'GET').status(405).end())
     .get((req, res) => {
         if (!canWriteFlags(req)) {
@@ -51,7 +51,7 @@ featureFlagsRouter.route('/:name')
 
         const value = enabled === 'true';
 
-        if (!featureFlagsStore.set(name, value)) {
+        if (typeof name !== 'string' || !featureFlagsStore.set(name, value)) {
             res.status(404).json({error: 'Unknown feature flag'});
 
             return;

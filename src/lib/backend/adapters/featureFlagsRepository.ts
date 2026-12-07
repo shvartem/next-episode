@@ -1,6 +1,13 @@
 import {createSSE, useSSE} from '~/lib/events';
 import {api, apiBaseUrl} from './api';
 
+export const setFeatureFlag = (name: string, enabled: boolean) =>
+    api.createEmptyRequest({
+        endpoint: `/feature-flags/set/${encodeURIComponent(name)}`,
+        method: 'GET',
+        queryParams: {enabled: String(enabled)},
+    });
+
 type FeatureFlags = ReadonlyMap<string, boolean>;
 
 const featureFlags = createSSE<FeatureFlags>({
@@ -30,9 +37,3 @@ export const useFeatureFlag = (name: string, fallback = false) =>
         subscribe: featureFlags.subscribe,
         getSnapshot: () => featureFlags.getSnapshot().get(name) ?? fallback,
     });
-
-export const setFeatureFlag = (name: string, enabled: boolean) => api.createEmptyRequest({
-    endpoint: `/feature-flags/set/${encodeURIComponent(name)}`,
-    method: 'GET',
-    queryParams: {enabled: String(enabled)},
-});

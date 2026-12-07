@@ -5,8 +5,8 @@ import {setNewCardDesign} from './tasks/setNewCardDesign';
 
 export const useSettingsDialog = () => {
     const isNewCardDesign = useFeatureFlag('isNewCardDesign');
-    const [isSaving, setIsSaving] = useState(false);
-    const [hasSaveError, setHasSaveError] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isError, setIsError] = useState(false);
     const dialogRef = useRef<HTMLDialogElement>(null);
     const dialogId = useId();
     const titleId = useId();
@@ -16,19 +16,28 @@ export const useSettingsDialog = () => {
     };
 
     const handleCardDesignChange = async (event: ChangeEvent<HTMLInputElement>) => {
-        const enabled = event.currentTarget.checked;
+        const {checked} = event.currentTarget;
 
-        setIsSaving(true);
-        setHasSaveError(false);
+        setIsSubmitting(true);
+        setIsError(false);
 
         try {
-            await setNewCardDesign(enabled);
+            await setNewCardDesign(checked);
         } catch {
-            setHasSaveError(true);
+            setIsError(true);
         } finally {
-            setIsSaving(false);
+            setIsSubmitting(false);
         }
     };
 
-    return {dialogRef, dialogId, titleId, openSettings, isNewCardDesign, isSaving, hasSaveError, handleCardDesignChange};
+    return {
+        dialogRef,
+        dialogId,
+        titleId,
+        openSettings,
+        isNewCardDesign,
+        isSubmitting,
+        isError,
+        handleCardDesignChange,
+    };
 };

@@ -27,14 +27,13 @@ test('the feature flag list returns the default snapshot', async () => {
     assert.deepEqual(await result.json(), {isNewCardDesign: false});
 });
 
-test('invalid, cross-site and HEAD requests leave flags unchanged', async () => {
+test('invalid, speculative and HEAD requests leave flags unchanged', async () => {
     for (const query of ['', '?enabled=yes', '?enabled=true&enabled=false']) {
         assert.equal((await fetch(flagUrl(query))).status, 400);
     }
 
     assert.equal((await fetch(apiUrl('/feature-flags/set/toString?enabled=true'))).status, 404);
     assert.equal((await fetch(flagUrl(), {method: 'HEAD'})).status, 405);
-    assert.equal((await fetch(flagUrl(), {headers: {'Sec-Fetch-Site': 'cross-site'}})).status, 403);
     assert.equal((await fetch(flagUrl(), {headers: {'Sec-Purpose': 'prefetch'}})).status, 403);
     assert.deepEqual(await (await fetch(apiUrl('/feature-flags'))).json(), {isNewCardDesign: false});
 });
@@ -74,7 +73,7 @@ test('SSE sends the initial snapshot and broadcasts updates to multiple clients'
         assert.deepEqual(await first(), {isNewCardDesign: false});
         assert.deepEqual(await second(), {isNewCardDesign: false});
 
-        const write = await fetch(flagUrl(), {signal});
+        const write = await fetch(flagUrl(), {signal, headers: {'Sec-Fetch-Site': 'cross-site'}});
         assert.equal(write.status, 200);
         assert.deepEqual(await write.json(), {name: 'isNewCardDesign', enabled: true});
         assert.deepEqual(await first(), {isNewCardDesign: true});

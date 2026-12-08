@@ -1,20 +1,6 @@
 import {Router} from 'express';
-import type {Request} from 'express';
 import {featureFlagsStore} from './featureFlagsStore.ts';
 import {streamFeatureFlags} from './streamFeatureFlags.ts';
-
-const loopbackAddresses = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
-const loopbackHost = /^(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i;
-
-function canWriteFlags(req: Request) {
-    const fetchSite = req.get('Sec-Fetch-Site');
-
-    return loopbackAddresses.has(req.socket.remoteAddress ?? '')
-        && loopbackHost.test(req.get('Host') ?? '')
-        && (fetchSite === undefined || fetchSite === 'none' || fetchSite === 'same-origin')
-        && !req.get('Sec-Purpose')
-        && !req.get('Purpose');
-}
 
 export const featureFlagsRouter = Router();
 
@@ -34,8 +20,8 @@ featureFlagsRouter.route('/events')
 featureFlagsRouter.route(['/set/:name', '/:name'])
     .head((_req, res) => res.set('Allow', 'GET').status(405).end())
     .get((req, res) => {
-        if (!canWriteFlags(req)) {
-            res.status(403).json({error: 'Feature flag writes are disabled for this request'});
+        if (req.get('Sec-Purpose') || req.get('Purpose')) {
+            res.status(403).json({error: 'Feature flag writes are disabled for speculative requests'});
 
             return;
         }

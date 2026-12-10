@@ -1,5 +1,5 @@
 import {useSearchParams} from 'react-router';
-import type {SearchQuery} from '~/api';
+import type {SearchQuery} from '../../../../shared/shows';
 
 const readPage = (value: string | null) => {
     if (!value || !/^\d+$/.test(value)) {

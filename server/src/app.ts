@@ -1,6 +1,8 @@
 import express from 'express';
 import {authRouter} from './auth/authRouter.ts';
+import {streamEvents} from './events/streamEvents.ts';
 import {favoritesRouter} from './favorites/favoritesRouter.ts';
+import {featureFlagsRouter} from './featureFlags/featureFlagsRouter.ts';
 import {logRequest} from './logRequest.ts';
 import {showsRouter} from './shows/showsRouter.ts';
 
@@ -12,6 +14,16 @@ app.use('/api', (_req, res, next) => {
     res.set('Access-Control-Allow-Origin', 'https://shvartem.github.io');
     next();
 }, showsRouter);
+
+app.route('/api/events')
+    .all((_req, res, next) => {
+        res.set('Cache-Control', 'no-store');
+        next();
+    })
+    .head((_req, res) => res.type('text/event-stream').end())
+    .get(streamEvents);
+
+app.use('/api/feature-flags', featureFlagsRouter);
 
 app.use('/api/session', (req, res, next) => {
     if (req.method === 'OPTIONS' && req.get('Access-Control-Request-Method')) {

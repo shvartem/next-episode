@@ -1,4 +1,4 @@
-import type {SearchQuery, SearchResult} from '~/api';
+import type {SearchQuery, SearchResult} from '../../../shared/shows';
 
 export type SearchTaskResult =
     | [error: null, result: SearchResult]

@@ -1,4 +1,5 @@
-import {showsRepository, type SearchQuery} from '~/api';
+import type {SearchQuery} from '../../../../../shared/shows';
+import {showsRepository} from '~/lib/backend';
 import type {SearchTaskResult} from '../../types';
 
 export const searchShows = async (query: SearchQuery, signal: AbortSignal): Promise<SearchTaskResult> => {

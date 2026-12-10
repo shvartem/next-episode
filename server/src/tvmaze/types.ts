@@ -3,14 +3,16 @@ export type TvShowStatus = string;
 export type Genre = string;
 export type ScheduleDay = string;
 
+interface TvShowCountry {
+    name: string;
+    code: string;
+    timezone: string;
+}
+
 export interface TvShowChannel {
     id: number;
     name: string;
-    country: {
-        name: string;
-        code: string;
-        timezone: string;
-    } | null;
+    country: TvShowCountry | null;
     officialSite: string | null;
 }
 
@@ -41,7 +43,7 @@ export interface TvMazeSearchResult {
         weight: number;
         network: TvShowChannel | null;
         webChannel: TvShowChannel | null;
-        dvdCountry: null;
+        dvdCountry: TvShowCountry | null;
         externals: {
             tvrage: null;
             thetvdb: number;

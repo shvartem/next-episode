@@ -1,7 +1,7 @@
-import {sessionRepository} from '~/api';
+import {sessionRepository} from '~/lib/backend';
+import {sessionTokenStorage} from '~/lib/sessionStorage';
 import {useFavoritesStore} from '~/stores/favoritesStore';
 import {useSessionStore} from '~/stores/sessionStore';
-import {SESSION_TOKEN_KEY} from './login';
 
 export async function logout() {
     const {session} = useSessionStore.getState();
@@ -11,7 +11,7 @@ export async function logout() {
     }
 
     await sessionRepository.logout(session.token);
-    sessionStorage.removeItem(SESSION_TOKEN_KEY);
+    sessionTokenStorage.remove();
     useFavoritesStore.setState(useFavoritesStore.getInitialState());
     useSessionStore.setState({session: null});
 }

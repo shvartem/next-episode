@@ -10,6 +10,7 @@ export interface Show {
     type: string;
     language: string | null;
     channel: string | null;
+    premiereCountry?: string | null;
     summary: string | null;
 }
 

@@ -1,6 +1,7 @@
 import {NavLink, Outlet} from 'react-router';
 
 import {useRootLayout} from './logic/useRootLayout';
+import {SettingsDialog} from './SettingsDialog/SettingsDialog';
 import {Toast} from './Toast/Toast';
 
 import styles from './RootLayout.module.css';
@@ -10,17 +11,21 @@ export const RootLayout = () => {
 
     return (
         <div className={styles.layout}>
-            <nav className={styles.navigation}>
-                <NavLink to="/" end>Home</NavLink>
-                {email && <NavLink to="/favorites">{favoritesLabel}</NavLink>}
+            <header className={styles.header}>
+                <nav className={styles.navigation}>
+                    <NavLink to="/" end>Home</NavLink>
+                    {email && <NavLink to="/favorites">{favoritesLabel}</NavLink>}
 
-                {email ? (
-                    <>
-                        <span className={styles.email}>{email}</span>
-                        <button type="button" disabled={isLoggingOut} onClick={handleLogout}>Log out</button>
-                    </>
-                ) : <NavLink to="/login" state={loginState}>Log in</NavLink>}
-            </nav>
+                    {email ? (
+                        <>
+                            <span className={styles.email}>{email}</span>
+                            <button type="button" disabled={isLoggingOut} onClick={handleLogout}>Log out</button>
+                        </>
+                    ) : <NavLink to="/login" state={loginState}>Log in</NavLink>}
+                </nav>
+
+                <SettingsDialog />
+            </header>
 
             <Outlet />
             <Toast />

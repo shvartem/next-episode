@@ -2,7 +2,7 @@ import {useLayoutEffect, useMemo} from 'react';
 
 import debounce from 'debounce';
 
-import type {SearchQuery} from '~/api';
+import type {SearchQuery} from '../../../../shared/shows';
 import {useSearchPageParams} from './useSearchPageParams';
 import {useSearchLocation} from './useSearchLocation';
 import {useShowSearch} from './useShowSearch';

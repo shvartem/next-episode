@@ -1,4 +1,4 @@
-import type {Show} from '~/api';
+import type {Show} from '../../../shared/shows';
 import type {ToastTone} from '~/stores/toastStore';
 import {toastNotify} from '~/tasks/toastNotify';
 import {toggleFavorite} from '~/tasks/favorites/toggleFavorite';

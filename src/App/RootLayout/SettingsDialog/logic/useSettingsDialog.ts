@@ -1,6 +1,6 @@
 import {useId, useRef, useState} from 'react';
 import type {ChangeEvent} from 'react';
-import {useFeatureFlag} from '~/lib/backend';
+import {useFeatureFlag} from '~/stores/featureFlagsStore';
 import {setNewCardDesign} from './tasks/setNewCardDesign';
 
 export const useSettingsDialog = () => {

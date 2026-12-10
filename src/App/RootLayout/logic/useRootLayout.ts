@@ -3,6 +3,7 @@ import {createPath, matchPath, useLocation} from 'react-router';
 import {logout} from '~/tasks/session/logout';
 import {toastNotify} from '~/tasks/toastNotify';
 import {loadFavorites} from './tasks/loadFavorites';
+import {subscribeToBackendEvents} from './tasks/subscribeToBackendEvents';
 import {useFavoritesStore} from '~/stores/favoritesStore';
 import {useSessionStore} from '~/stores/sessionStore';
 
@@ -25,6 +26,14 @@ export const useRootLayout = () => {
             controller.abort();
         };
     }, [token]);
+
+    useEffect(() => {
+        const unsubscribe = subscribeToBackendEvents();
+
+        return () => {
+            unsubscribe();
+        };
+    }, []);
 
     const email = useSessionStore((state) => state.session?.email);
 

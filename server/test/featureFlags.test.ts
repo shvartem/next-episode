@@ -39,7 +39,7 @@ test('invalid, speculative and HEAD requests leave flags unchanged', async () =>
 });
 
 async function connect(signal: AbortSignal) {
-    const response = await fetch(apiUrl('/feature-flags/events'), {signal});
+    const response = await fetch(apiUrl('/events'), {signal});
     assert.equal(response.status, 200);
     assert.match(response.headers.get('content-type') ?? '', /^text\/event-stream\b/);
     assert.equal(response.headers.get('cache-control'), 'no-store');
@@ -64,26 +64,30 @@ async function connect(signal: AbortSignal) {
 }
 
 test('SSE sends the initial snapshot and broadcasts updates to multiple clients', {timeout: 5000}, async t => {
+    const snapshotMessage = (enabled: boolean) => ({
+        type: 'featureFlags.snapshot',
+        payload: {isNewCardDesign: enabled},
+    });
     const controller = new AbortController();
     const signal = AbortSignal.any([controller.signal, t.signal]);
 
     try {
         const first = await connect(signal);
         const second = await connect(signal);
-        assert.deepEqual(await first(), {isNewCardDesign: false});
-        assert.deepEqual(await second(), {isNewCardDesign: false});
+        assert.deepEqual(await first(), snapshotMessage(false));
+        assert.deepEqual(await second(), snapshotMessage(false));
 
         const write = await fetch(flagUrl(), {signal, headers: {'Sec-Fetch-Site': 'cross-site'}});
         assert.equal(write.status, 200);
         assert.deepEqual(await write.json(), {name: 'isNewCardDesign', enabled: true});
-        assert.deepEqual(await first(), {isNewCardDesign: true});
-        assert.deepEqual(await second(), {isNewCardDesign: true});
+        assert.deepEqual(await first(), snapshotMessage(true));
+        assert.deepEqual(await second(), snapshotMessage(true));
 
         const late = await connect(signal);
-        assert.deepEqual(await late(), {isNewCardDesign: true});
+        assert.deepEqual(await late(), snapshotMessage(true));
         assert.equal((await fetch(flagUrl('?enabled=false'), {signal})).status, 200);
-        assert.deepEqual(await first(), {isNewCardDesign: false});
-        assert.deepEqual(await second(), {isNewCardDesign: false});
+        assert.deepEqual(await first(), snapshotMessage(false));
+        assert.deepEqual(await second(), snapshotMessage(false));
     } finally {
         controller.abort();
     }

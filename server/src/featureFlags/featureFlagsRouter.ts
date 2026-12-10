@@ -1,6 +1,5 @@
 import {Router} from 'express';
 import {featureFlagsStore} from './featureFlagsStore.ts';
-import {streamFeatureFlags} from './streamFeatureFlags.ts';
 
 export const featureFlagsRouter = Router();
 
@@ -12,10 +11,6 @@ featureFlagsRouter.use((_req, res, next) => {
 featureFlagsRouter.get('/', (_req, res) => {
     res.json(featureFlagsStore.readAll());
 });
-
-featureFlagsRouter.route('/events')
-    .head((_req, res) => res.type('text/event-stream').end())
-    .get(streamFeatureFlags);
 
 featureFlagsRouter.route(['/set/:name', '/:name'])
     .head((_req, res) => res.set('Allow', 'GET').status(405).end())

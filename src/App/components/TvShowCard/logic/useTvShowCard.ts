@@ -1,3 +1,3 @@
-import {useFeatureFlag} from '~/lib/backend';
+import {useFeatureFlag} from '~/stores/featureFlagsStore';
 
 export const useTvShowCard = () => useFeatureFlag('isNewCardDesign');

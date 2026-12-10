@@ -1,23 +1,14 @@
 import {safeParseJson} from './safeParseJson';
 
-interface Options<T> {
-    url: string;
-    initialSnapshot: T;
-    parseSnapshot: (data: unknown) => T | undefined;
-}
+type MessageListener = (message: unknown) => void;
 
-export interface SSEStore<T> {
-    subscribe: (listener: () => void) => () => void;
-    getSnapshot: () => T;
-}
-
-export const createSSE = <T>({url, initialSnapshot, parseSnapshot}: Options<T>): SSEStore<T> => {
-    let snapshot = initialSnapshot;
+export const createSSE = (url: string) => {
     let source: EventSource | undefined;
-    const listeners = new Set<() => void>();
+    const listeners = new Set<MessageListener>();
 
-    const subscribe = (listener: () => void) => {
-        listeners.add(listener);
+    const subscribe = (listener: MessageListener) => {
+        const notify: MessageListener = (message) => listener(message);
+        listeners.add(notify);
 
         if (!source) {
             const connection = new EventSource(url);
@@ -36,19 +27,12 @@ export const createSSE = <T>({url, initialSnapshot, parseSnapshot}: Options<T>):
                     return;
                 }
 
-                const nextSnapshot = parseSnapshot(result.data);
-
-                if (nextSnapshot === undefined || Object.is(snapshot, nextSnapshot)) {
-                    return;
-                }
-
-                snapshot = nextSnapshot;
-                listeners.forEach((notify) => notify());
+                listeners.forEach((onMessage) => onMessage(result.data));
             };
         }
 
         return () => {
-            listeners.delete(listener);
+            listeners.delete(notify);
 
             if (listeners.size === 0) {
                 source?.close();
@@ -57,5 +41,5 @@ export const createSSE = <T>({url, initialSnapshot, parseSnapshot}: Options<T>):
         };
     };
 
-    return {subscribe, getSnapshot: () => snapshot};
+    return {subscribe};
 };

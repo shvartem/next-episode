@@ -1,9 +1,11 @@
 import type {RequestHandler} from 'express';
-import {featureFlagsStore} from './featureFlagsStore.ts';
+import {featureFlagsSnapshotType} from '../../../shared/sseMessages.ts';
+import type {SSEMessage} from '../../../shared/sseMessages.ts';
+import {featureFlagsStore} from '../featureFlags/featureFlagsStore.ts';
 
 const heartbeatIntervalMs = 15_000;
 
-export const streamFeatureFlags: RequestHandler = (_req, res) => {
+export const streamEvents: RequestHandler = (_req, res) => {
     res.type('text/event-stream').set('X-Accel-Buffering', 'no');
 
     const write = (frame: string) => {
@@ -13,7 +15,9 @@ export const streamFeatureFlags: RequestHandler = (_req, res) => {
     };
 
     const sendSnapshot = (snapshot: Record<string, boolean>) => {
-        write(`data: ${JSON.stringify(snapshot)}\n\n`);
+        const message: SSEMessage = {type: featureFlagsSnapshotType, payload: snapshot};
+
+        write(`data: ${JSON.stringify(message)}\n\n`);
     };
 
     const unsubscribe = featureFlagsStore.subscribe(sendSnapshot);

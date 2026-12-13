@@ -4,5 +4,6 @@ export interface RequestOptions {
     method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
     headers?: HeadersInit;
     body?: string;
+    referrerPolicy?: ReferrerPolicy;
     signal?: AbortSignal;
 }

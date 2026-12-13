@@ -1,3 +1,4 @@
+import {track, useInputAnalytics} from '~/lib/analytics';
 import {useState} from 'react';
 import type {FormEvent} from 'react';
 import {useLocation} from 'react-router';
@@ -6,6 +7,7 @@ import {login} from '~/tasks/session/login';
 import {getRedirectTo} from './utils/getRedirectTo';
 
 export function useLoginPage() {
+    const {handleEdit, flush} = useInputAnalytics('email');
     const {state} = useLocation();
     const redirectTo = getRedirectTo(state?.returnTo);
 
@@ -22,17 +24,21 @@ export function useLoginPage() {
             return;
         }
 
+        flush();
+        track({name: 'login_submitted', properties: {}});
         setIsSubmitting(true);
         setError('');
 
         try {
             await login(email);
+            track({name: 'login_succeeded', properties: {}});
         } catch {
+            track({name: 'login_failed', properties: {}});
             setError('Could not log in. Check your email and try again.');
         } finally {
             setIsSubmitting(false);
         }
     };
 
-    return {isLoggedIn, redirectTo, isSubmitting, error, handleSubmit};
+    return {isLoggedIn, redirectTo, isSubmitting, error, handleEdit, flush, handleSubmit};
 }

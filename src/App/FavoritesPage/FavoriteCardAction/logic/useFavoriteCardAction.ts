@@ -1,3 +1,4 @@
+import {track} from '~/lib/analytics';
 import {useState} from 'react';
 import {useFavoritesStore} from '~/stores/favoritesStore';
 import type {Props} from '../types';
@@ -10,6 +11,16 @@ export const useFavoriteCardAction = ({show, onClick}: Props) => {
         if (isUpdating) {
             return;
         }
+
+        track({
+            name: 'favorite_clicked',
+            properties: {
+                showId: show.id,
+                screen: 'favorites',
+                action: isFavorite ? 'remove' : 'add',
+                requiresLogin: false,
+            },
+        });
 
         setIsUpdating(true);
 

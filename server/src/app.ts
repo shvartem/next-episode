@@ -1,3 +1,4 @@
+import {analyticsRouter} from './analytics/analyticsRouter.ts';
 import express from 'express';
 import {authRouter} from './auth/authRouter.ts';
 import {streamEvents} from './events/streamEvents.ts';
@@ -14,6 +15,8 @@ app.use('/api', (_req, res, next) => {
     res.set('Access-Control-Allow-Origin', 'https://shvartem.github.io');
     next();
 }, showsRouter);
+
+app.use('/api/analytics', analyticsRouter);
 
 app.route('/api/events')
     .all((_req, res, next) => {

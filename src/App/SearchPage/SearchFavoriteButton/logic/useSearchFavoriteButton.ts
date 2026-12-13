@@ -1,3 +1,4 @@
+import {track} from '~/lib/analytics';
 import {useId, useOptimistic, useTransition} from 'react';
 import {createPath, useLocation} from 'react-router';
 import {toggleFavoriteWithToast} from '../../../handlers/updateFavoriteWithToast';
@@ -21,6 +22,16 @@ export const useSearchFavoriteButton = (props: Props) => {
     const isFavoritesLoaded = useFavoritesStore((state) => state.items !== null);
 
     const handleFavoriteClick = () => {
+        track({
+            name: 'favorite_clicked',
+            properties: {
+                showId: show.id,
+                screen: 'search',
+                action: isFavorite ? 'remove' : 'add',
+                requiresLogin: !isLoggedIn,
+            },
+        });
+
         if (isUpdating || !isLoggedIn || !isFavoritesLoaded) {
             return;
         }

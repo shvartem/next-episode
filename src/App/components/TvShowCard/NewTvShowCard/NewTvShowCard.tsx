@@ -8,6 +8,7 @@ import styles from './NewTvShowCard.module.css';
 export const NewTvShowCard = (props: Props) => {
     const {className, favoriteAction} = props;
     const {
+        handleShowClick,
         name, url, posterUrl, posterAlt, details, premiereCountry, rating, hasRating, genres, hasGenres, summary,
     } = useNewTvShowCard(props);
 
@@ -25,7 +26,7 @@ export const NewTvShowCard = (props: Props) => {
 
             <div className={styles.content}>
                 <h2 className={styles.name}>
-                    <a href={url} target="_blank" rel="noreferrer">{name}</a>
+                    <a href={url} onClick={handleShowClick} target="_blank" rel="noreferrer">{name}</a>
                 </h2>
 
                 {details && <p className={styles.details}>{details}</p>}

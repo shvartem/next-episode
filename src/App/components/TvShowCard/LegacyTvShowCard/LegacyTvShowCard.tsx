@@ -9,6 +9,7 @@ export const LegacyTvShowCard = (props: Props) => {
     const {className, favoriteAction} = props;
 
     const {
+        handleShowClick,
         name, url, posterUrl, posterAlt, details, rating, hasRating, genres, hasGenres, summary,
     } = useLegacyTvShowCard(props);
 
@@ -23,7 +24,7 @@ export const LegacyTvShowCard = (props: Props) => {
             <div className={styles.content}>
                 <div className={styles.heading}>
                     <h2 className={styles.name}>
-                        <a href={url} target="_blank" rel="noreferrer">
+                        <a href={url} onClick={handleShowClick} target="_blank" rel="noreferrer">
                             {name}
                         </a>
                     </h2>

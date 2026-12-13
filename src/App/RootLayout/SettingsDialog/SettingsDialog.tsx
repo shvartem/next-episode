@@ -3,7 +3,7 @@ import {useSettingsDialog} from './logic/useSettingsDialog';
 import styles from './SettingsDialog.module.css';
 
 export const SettingsDialog = () => {
-    const {dialogRef, dialogId, titleId, openSettings, isNewCardDesign, isSubmitting, isError, handleCardDesignChange} =
+    const {dialogRef, dialogId, titleId, openSettings, handleClose, isNewCardDesign, isSubmitting, isError, handleCardDesignChange} =
         useSettingsDialog();
 
     return (
@@ -19,7 +19,7 @@ export const SettingsDialog = () => {
                 <span aria-hidden="true">⚙︎</span>
             </button>
 
-            <dialog id={dialogId} ref={dialogRef} aria-labelledby={titleId} className={styles.dialog}>
+            <dialog onClose={handleClose} id={dialogId} ref={dialogRef} aria-labelledby={titleId} className={styles.dialog}>
                 <h2 id={titleId} className={styles.title}>
                     Settings
                 </h2>

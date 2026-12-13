@@ -1,3 +1,4 @@
+import {track} from '~/lib/analytics';
 import {useId, useRef, useState} from 'react';
 import type {ChangeEvent} from 'react';
 import {useFeatureFlag} from '~/stores/featureFlagsStore';
@@ -13,17 +14,25 @@ export const useSettingsDialog = () => {
 
     const openSettings = () => {
         dialogRef.current?.showModal();
+        track({name: 'settings_opened', properties: {}});
+    };
+
+    const handleClose = () => {
+        track({name: 'settings_closed', properties: {}});
     };
 
     const handleCardDesignChange = async (event: ChangeEvent<HTMLInputElement>) => {
         const {checked} = event.currentTarget;
 
+        const design = checked ? 'new' : 'legacy';
         setIsSubmitting(true);
         setIsError(false);
 
         try {
             await setNewCardDesign(checked);
+            track({name: 'card_design_changed', properties: {design}});
         } catch {
+            track({name: 'card_design_failed', properties: {design}});
             setIsError(true);
         } finally {
             setIsSubmitting(false);
@@ -35,6 +44,7 @@ export const useSettingsDialog = () => {
         dialogId,
         titleId,
         openSettings,
+        handleClose,
         isNewCardDesign,
         isSubmitting,
         isError,

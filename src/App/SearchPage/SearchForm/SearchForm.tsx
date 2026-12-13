@@ -8,7 +8,7 @@ import styles from './SearchForm.module.css';
 export const SearchForm = (props: Props) => {
     const {className, search, hint} = props;
 
-    const {handleChange} = useSearchForm(props);
+    const {handleChange, flush} = useSearchForm(props);
 
     return (
         <div className={clsx(styles.root, className)} role="search">
@@ -29,6 +29,7 @@ export const SearchForm = (props: Props) => {
                     id="search"
                     value={search}
                     onChange={handleChange}
+                    onBlur={flush}
                     placeholder="Search TV shows"
                     autoComplete="off"
                     aria-describedby="search-hint"

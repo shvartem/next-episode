@@ -14,6 +14,7 @@ export const RootLayout = () => {
             <header className={styles.header}>
                 <nav className={styles.navigation}>
                     <NavLink to="/" end>Home</NavLink>
+                    {import.meta.env.DEV && <NavLink to="/analytics">Analytics</NavLink>}
                     {email && <NavLink to="/favorites">{favoritesLabel}</NavLink>}
 
                     {email ? (

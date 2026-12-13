@@ -20,6 +20,11 @@ export const useRootLayout = () => {
         }
 
         previousPath.current = pathname;
+
+        if (import.meta.env.DEV && matchPath('/analytics', pathname)) {
+            return;
+        }
+
         const screen = getScreen(pathname);
         track({name: 'page_viewed', properties: {screen}});
     }, [pathname]);

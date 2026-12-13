@@ -14,6 +14,14 @@ export const router = createBrowserRouter([
             {index: true, element: <SearchPage />},
             {path: 'favorites', element: <FavoritesPage />},
             {path: 'login', element: <LoginPage />},
+            ...import.meta.env.DEV ? [{
+                path: 'analytics',
+                lazy: async () => {
+                    const {AnalyticsPage} = await import('./AnalyticsPage/AnalyticsPage');
+
+                    return {Component: AnalyticsPage};
+                },
+            }] : [],
             {path: '*', element: <NotFoundPage />},
         ],
     },

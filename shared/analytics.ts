@@ -47,3 +47,9 @@ export type AnalyticsEvent = {
         properties: {[Key in keyof Schema[Name]]: CheckedValue<Schema[Name][Key]>};
     }
 }[keyof Schema];
+
+export type StoredAnalyticsEvent = AnalyticsEvent & {
+    userId: string | null;
+    visitorId: string | null;
+    timestamp: string;
+};

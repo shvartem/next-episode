@@ -4,7 +4,7 @@ import styles from './UserList.module.css';
 export function UserList({users}: Props) {
     return (
         <section>
-            <h2>Users</h2>
+            <h2>Пользователи</h2>
 
             <div className={styles.users}>
                 {users.map(group => (

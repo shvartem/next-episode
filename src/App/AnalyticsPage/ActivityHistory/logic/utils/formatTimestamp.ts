@@ -1,5 +1,8 @@
-const formatter = new Intl.DateTimeFormat(undefined, {dateStyle: 'medium', timeStyle: 'medium', hourCycle: 'h23'});
+const dateFormatter = new Intl.DateTimeFormat('ru-RU', {dateStyle: 'long'});
+const timeFormatter = new Intl.DateTimeFormat('ru-RU', {timeStyle: 'medium', hourCycle: 'h23'});
 
 export function formatTimestamp(timestamp: string) {
-    return formatter.format(new Date(timestamp));
+    const date = new Date(timestamp);
+
+    return {day: dateFormatter.format(date), time: timeFormatter.format(date)};
 }

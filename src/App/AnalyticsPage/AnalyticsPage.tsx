@@ -8,20 +8,20 @@ export function AnalyticsPage() {
 
     const renderContent = () => {
         if (status === 'loading') {
-            return <progress aria-label="Loading analytics" />;
+            return <progress aria-label="Загрузка аналитики" />;
         }
 
         if (status === 'error') {
             return (
                 <div role="alert">
-                    <p>Could not load analytics.</p>
-                    <button onClick={retry}>Try again</button>
+                    <p>Не удалось загрузить аналитику.</p>
+                    <button onClick={retry}>Повторить</button>
                 </div>
             );
         }
 
         if (!selected) {
-            return <p>No analytics data yet</p>;
+            return <p>Пока нет данных об активности</p>;
         }
 
         return (
@@ -34,7 +34,7 @@ export function AnalyticsPage() {
 
     return (
         <main className={styles.page}>
-            <h1>Analytics</h1>
+            <h1>Аналитика</h1>
             {renderContent()}
         </main>
     );

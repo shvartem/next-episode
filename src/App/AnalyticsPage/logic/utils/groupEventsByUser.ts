@@ -10,7 +10,7 @@ export function groupEventsByUser(events: StoredAnalyticsEvent[]) {
         let group = groups.get(id);
 
         if (!group) {
-            const label = event.userId ? `User ${id.slice(0, 8)}` : 'Anonymous';
+            const label = event.userId ? `Пользователь ${id.slice(0, 8)}` : 'Анонимные посетители';
             group = {id, label, events: []};
             groups.set(id, group);
         }

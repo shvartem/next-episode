@@ -1,6 +1,9 @@
-import type {SearchQuery} from '../../../../../shared/shows';
+import type {SearchQuery, SearchResult} from '../../../../../shared/shows';
 import {showsRepository} from '~/lib/backend';
-import type {SearchTaskResult} from '../../types';
+
+type SearchTaskResult =
+    | [error: null, result: SearchResult]
+    | [error: Error, result: null];
 
 export const searchShows = async (query: SearchQuery, signal: AbortSignal): Promise<SearchTaskResult> => {
     try {

@@ -4,6 +4,7 @@ import {createPath, useLocation} from 'react-router';
 import {toggleFavoriteWithToast} from '../../handlers/updateFavoriteWithToast';
 import {useSessionStore} from '~/stores/sessionStore';
 import {useFavoritesStore} from '~/stores/favoritesStore';
+import {mergeFavoriteItems} from './utils/mergeFavoriteItems';
 
 export const useFavoritesPage = () => {
     const loginState = {returnTo: createPath(useLocation())};
@@ -22,17 +23,12 @@ export const useFavoritesPage = () => {
     }
 
     const initialItems = snapshot.session === session ? snapshot.items : items;
-    const visibleItems = new Map((initialItems ?? []).map((item) => [item.id, item]));
-
-    for (const item of items ?? []) {
-        visibleItems.set(item.id, item);
-    }
 
     return {
         onFavoriteClick: toggleFavoriteWithToast,
         isLoggedIn: session !== null,
         loginState,
-        items: Array.from(visibleItems.values()),
+        items: mergeFavoriteItems(initialItems, items),
         isLoading: items === null && !loadFailed,
         loadError,
     };

@@ -1,21 +1,13 @@
 import {useState} from 'react';
 import type {FormEvent} from 'react';
-import {matchPath, parsePath, useLocation} from 'react-router';
+import {useLocation} from 'react-router';
 import {useSessionStore} from '~/stores/sessionStore';
 import {login} from '~/tasks/session/login';
+import {getRedirectTo} from './utils/getRedirectTo';
 
 export function useLoginPage() {
     const {state} = useLocation();
-    const returnTo: unknown = state?.returnTo;
-    const pathname = typeof returnTo === 'string' ? parsePath(returnTo).pathname : undefined;
-    const redirectTo =
-        typeof returnTo === 'string' &&
-        pathname?.startsWith('/') &&
-        !pathname.startsWith('//') &&
-        !pathname.includes('\\') &&
-        !matchPath('/login', pathname)
-            ? returnTo
-            : '/';
+    const redirectTo = getRedirectTo(state?.returnTo);
 
     const isLoggedIn = useSessionStore((state) => state.session !== null);
     const [isSubmitting, setIsSubmitting] = useState(false);

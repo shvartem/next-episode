@@ -7,14 +7,14 @@ import {Toast} from './Toast/Toast';
 import styles from './RootLayout.module.css';
 
 export const RootLayout = () => {
-    const {favoritesLabel, loginState, email, isLoggingOut, handleLogout} = useRootLayout();
+    const {favoritesLabel, loginState, email, isLoggingOut, handleLogout, showAnalytics} = useRootLayout();
 
     return (
         <div className={styles.layout}>
             <header className={styles.header}>
                 <nav className={styles.navigation}>
                     <NavLink to="/" end>Home</NavLink>
-                    {import.meta.env.DEV && <NavLink to="/analytics">Analytics</NavLink>}
+                    {showAnalytics && <NavLink to="/analytics">Analytics</NavLink>}
                     {email && <NavLink to="/favorites">{favoritesLabel}</NavLink>}
 
                     {email ? (

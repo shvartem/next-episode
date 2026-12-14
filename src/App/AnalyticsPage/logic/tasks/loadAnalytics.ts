@@ -1,5 +1,5 @@
 import {getAnalyticsEvents} from '~/lib/backend';
 
-export function loadAnalytics(signal: AbortSignal) {
-    return getAnalyticsEvents(signal);
+export function loadAnalytics(token: string, signal: AbortSignal) {
+    return getAnalyticsEvents(token, signal);
 }

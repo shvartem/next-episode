@@ -9,7 +9,7 @@ import {isValidVisitorId} from './utils/isValidVisitorId.ts';
 export const analyticsRouter = express.Router();
 
 analyticsRouter.options('/', createCorsPreflight({
-    methods: ['POST'],
+    methods: ['GET', 'POST'],
     headers: ['Authorization', 'Content-Type', 'X-Visitor-Id'],
     handlePlainOptions: true,
 }));
@@ -28,8 +28,21 @@ analyticsRouter.post('/', express.json({limit: '2kb'}), (req, res) => {
     res.sendStatus(204);
 });
 
-if ((process.env.NODE_ENV ?? 'development') === 'development') {
-    analyticsRouter.get('/', (_req, res) => {
-        res.set('Cache-Control', 'no-store').json(analyticsStore.getAll());
-    });
-}
+analyticsRouter.get('/', (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const session = getRequestSession(req);
+
+    if (!session) {
+        res.status(401).json({error: 'Login required'});
+
+        return;
+    }
+
+    if (!session.canReadAnalytics) {
+        res.status(403).json({error: 'Access denied'});
+
+        return;
+    }
+
+    res.json(analyticsStore.getAll());
+});

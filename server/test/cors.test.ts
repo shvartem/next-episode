@@ -13,6 +13,7 @@ test('GitHub Pages can send session, favorites and analytics headers', async () 
         ['/favorites', 'GET', 'Authorization'],
         ['/favorites/123', 'PUT', 'Authorization'],
         ['/favorites/123', 'DELETE', 'Authorization'],
+        ['/analytics', 'GET', 'Authorization, Content-Type, X-Visitor-Id'],
         ['/analytics', 'POST', 'Authorization, Content-Type, X-Visitor-Id'],
     ];
 
@@ -38,7 +39,7 @@ test('plain OPTIONS keeps the route-specific behavior without a requested method
     for (const [path, status] of routes) {
         const response = await fetch(apiUrl(path), {method: 'OPTIONS'});
         assert.equal(response.status, status, path);
-        assert.equal(response.headers.get('access-control-allow-methods'), path === '/analytics' ? 'POST' : null);
+        assert.equal(response.headers.get('access-control-allow-methods'), path === '/analytics' ? 'GET, POST' : null);
     }
 });
 

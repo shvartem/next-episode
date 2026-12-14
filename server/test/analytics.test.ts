@@ -29,14 +29,6 @@ test('analytics accepts anonymous events and rejects unexpected input values', a
     assert.equal(events.length, 1);
     assert.deepEqual(events[0].properties, properties);
     assert.ok(Number.isFinite(Date.parse(events[0].timestamp)));
-
-    const response = await fetch(url('/analytics'));
-
-    if ((process.env.NODE_ENV ?? 'development') === 'development') {
-        assert.deepEqual(await response.json(), events);
-    } else {
-        assert.equal(response.status, 404);
-    }
 });
 
 test('analytics links visits and accounts without storing credentials', async () => {

@@ -1,6 +1,6 @@
 import {track} from '~/lib/analytics';
 import {useEffect, useRef, useState} from 'react';
-import {createPath, matchPath, useLocation} from 'react-router';
+import {createPath, matchPath, useLocation, useMatch} from 'react-router';
 import {getScreen} from './utils/getScreen';
 import {logout} from '~/tasks/session/logout';
 import {toastNotify} from '~/tasks/toastNotify';
@@ -13,6 +13,7 @@ export const useRootLayout = () => {
     const location = useLocation();
     const previousPath = useRef<string | null>(null);
     const {pathname} = location;
+    const isAnalyticsPage = Boolean(useMatch('/analytics'));
 
     useEffect(() => {
         if (previousPath.current === pathname) {
@@ -21,17 +22,18 @@ export const useRootLayout = () => {
 
         previousPath.current = pathname;
 
-        if (import.meta.env.DEV && matchPath('/analytics', pathname)) {
+        if (isAnalyticsPage) {
             return;
         }
 
         const screen = getScreen(pathname);
         track({name: 'page_viewed', properties: {screen}});
-    }, [pathname]);
+    }, [pathname, isAnalyticsPage]);
 
     const loginState = matchPath('/login', location.pathname) ? location.state : {returnTo: createPath(location)};
     const count = useFavoritesStore((state) => state.items?.length);
-    const token = useSessionStore((state) => state.session?.token);
+    const session = useSessionStore((state) => state.session);
+    const token = session?.token;
 
     useEffect(() => {
         if (!token) {
@@ -55,7 +57,7 @@ export const useRootLayout = () => {
         };
     }, []);
 
-    const email = useSessionStore((state) => state.session?.email);
+    const email = session?.email;
 
     const [isLoggingOut, setIsLoggingOut] = useState(false);
 
@@ -76,5 +78,7 @@ export const useRootLayout = () => {
 
     const favoritesLabel = count === undefined ? 'Favorites' : `Favorites (${count})`;
 
-    return {favoritesLabel, loginState, email, isLoggingOut, handleLogout};
+    const showAnalytics = session?.canReadAnalytics === true;
+
+    return {favoritesLabel, loginState, email, isLoggingOut, handleLogout, showAnalytics};
 };

@@ -4,7 +4,15 @@ import {ActivityHistory} from './ActivityHistory/ActivityHistory';
 import styles from './AnalyticsPage.module.css';
 
 export function AnalyticsPage() {
-    const {status, users, selected, retry} = useAnalyticsPage();
+    const {isLoggedIn, canReadAnalytics, status, users, selected, retry} = useAnalyticsPage();
+
+    if (!isLoggedIn) {
+        return <main>Log in to view analytics.</main>;
+    }
+
+    if (!canReadAnalytics) {
+        return <main>Access denied.</main>;
+    }
 
     const renderContent = () => {
         if (status === 'loading') {

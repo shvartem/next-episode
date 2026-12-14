@@ -32,9 +32,14 @@ API запускается отдельно командой `npm run start:api`
 Параметры `genre` и `page` необязательны. Кеш успешных поисков TVmaze живёт
 пять минут в памяти процесса API. Проверки запускаются командой `npm run test:api`.
 
-`POST /api/session` принимает JSON с полем `email` и возвращает `{ email, token }`.
+`POST /api/session` принимает JSON с полем `email` и возвращает `{ email, token, canReadAnalytics }`.
 `GET /api/session` проверяет текущую сессию, а `DELETE /api/session` завершает её.
 Email используется как идентификатор без проверки владения адресом.
+
+Сервер вычисляет `canReadAnalytics` при создании и чтении сессии. Для доступа к
+`GET /api/analytics` нужен действующий токен сессии с адресом, содержащим `admin`
+без учёта регистра. Клиент использует флаг для отображения страницы и ссылки.
+Отправка событий через `POST /api/analytics` доступна и гостям.
 
 `GET /api/favorites` читает коллекцию, `PUT /api/favorites/:showId` добавляет
 карточку, а `DELETE /api/favorites/:showId` удаляет её. GET возвращает

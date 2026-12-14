@@ -1,4 +1,5 @@
 import {Router} from 'express';
+import {TvMazeError} from '../lib/tvmaze/index.ts';
 import {presentShows} from './showsPresenter.ts';
 import {parseSearchQuery} from './utils/parseSearchQuery.ts';
 
@@ -15,7 +16,11 @@ showsRouter.get('/', async (req, res) => {
 
     try {
         res.json(await presentShows(query));
-    } catch {
+    } catch (error) {
+        if (!(error instanceof TvMazeError)) {
+            throw error;
+        }
+
         res.status(502).json({error: 'Unable to load shows'});
     }
 });

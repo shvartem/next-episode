@@ -1,14 +1,17 @@
 import type {Show} from '../../../../shared/shows.ts';
 import {getCachedSearch} from './searchCache.ts';
-import type {TvMazeSearchResult} from './types.ts';
+import {TvMazeError} from './TvMazeError.ts';
 import {fetchTvMaze} from './utils/fetchTvMaze.ts';
 import {toShow} from './utils/toShow.ts';
 
 async function fetchShows(url: URL): Promise<Show[]> {
-    const response = await fetchTvMaze(url);
-    const data = await response.json() as TvMazeSearchResult[];
+    const data = await fetchTvMaze(url);
 
-    return data.map(({show}) => toShow(show));
+    if (!Array.isArray(data)) {
+        throw new TvMazeError('TVmaze returned invalid search results');
+    }
+
+    return data.map(item => toShow(item?.show));
 }
 
 export function searchTvMaze(query: string): Promise<Show[]> {

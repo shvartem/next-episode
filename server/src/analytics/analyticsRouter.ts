@@ -18,7 +18,7 @@ analyticsRouter.post('/', express.json({limit: '2kb'}), (req, res) => {
     const visitorId = req.get('X-Visitor-Id') ?? null;
 
     if (!isAnalyticsEvent(req.body) || !isValidVisitorId(visitorId)) {
-        res.sendStatus(400);
+        res.status(400).json({error: 'Invalid analytics event'});
 
         return;
     }

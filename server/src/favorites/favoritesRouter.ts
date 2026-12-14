@@ -1,4 +1,5 @@
 import {Router} from 'express';
+import {TvMazeError} from '../lib/tvmaze/index.ts';
 import {createCorsPreflight} from '../middleware/cors/createCorsPreflight.ts';
 import {getRequestSession} from '../auth/getRequestSession.ts';
 import type {FavoriteResult, FavoritesResult} from '../../../shared/favorites.ts';
@@ -66,7 +67,11 @@ favoritesRouter.put<unknown, MutationResult, unknown, unknown, ShowLocals>('/:sh
         }
 
         res.status(result.created ? 201 : 200).json({item: result.item});
-    } catch {
+    } catch (error) {
+        if (!(error instanceof TvMazeError)) {
+            throw error;
+        }
+
         res.status(502).json({error: 'Unable to load show'});
     }
 });

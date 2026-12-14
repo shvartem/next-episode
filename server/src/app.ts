@@ -5,6 +5,7 @@ import {eventsRouter} from './events/eventsRouter.ts';
 import {favoritesRouter} from './favorites/favoritesRouter.ts';
 import {featureFlagsRouter} from './featureFlags/featureFlagsRouter.ts';
 import {setCorsOrigin} from './middleware/cors/setCorsOrigin.ts';
+import {handleError} from './middleware/handleError.ts';
 import {logRequest} from './middleware/logRequest/logRequest.ts';
 import {showsRouter} from './shows/showsRouter.ts';
 
@@ -19,3 +20,5 @@ app.use('/api/events', eventsRouter);
 app.use('/api/feature-flags', featureFlagsRouter);
 app.use('/api/session', authRouter);
 app.use('/api/favorites', favoritesRouter);
+
+app.use(handleError);

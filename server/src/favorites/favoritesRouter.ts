@@ -2,7 +2,7 @@ import {Router} from 'express';
 import {getRequestSession} from '../auth/getRequestSession.ts';
 import type {FavoriteResult, FavoritesResult} from '../../../shared/favorites.ts';
 import {favoritesPresenter} from './favoritesPresenter.ts';
-import {parseShowId} from './utils/parseShowId.ts';
+import {parsePositiveInteger} from '../lib/numbers/parsePositiveInteger.ts';
 
 interface OwnerLocals {
     ownerId: string;
@@ -25,7 +25,7 @@ favoritesRouter.use<unknown, unknown, unknown, unknown, OwnerLocals>((req, res, 
 });
 
 favoritesRouter.param('showId', (_req, res, next, value: string) => {
-    const showId = parseShowId(value);
+    const showId = parsePositiveInteger(value);
 
     if (showId === null) {
         res.status(400).json({error: 'Invalid show ID'});

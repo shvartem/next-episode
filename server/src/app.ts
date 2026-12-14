@@ -4,7 +4,7 @@ import {authRouter} from './auth/authRouter.ts';
 import {eventsRouter} from './events/eventsRouter.ts';
 import {favoritesRouter} from './favorites/favoritesRouter.ts';
 import {featureFlagsRouter} from './featureFlags/featureFlagsRouter.ts';
-import {logRequest} from './logRequest.ts';
+import {logRequest} from './middleware/logRequest/logRequest.ts';
 import {showsRouter} from './shows/showsRouter.ts';
 
 export const app = express();

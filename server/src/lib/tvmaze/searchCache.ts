@@ -1,5 +1,5 @@
 import type {Show} from '../../../../shared/shows.ts';
-import {log} from '../../log.ts';
+import {log} from '../logger/log.ts';
 
 const TTL = 5 * 60 * 1000;
 

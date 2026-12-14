@@ -3,7 +3,7 @@ import {favoritesStore} from '../favoritesStore.ts';
 export function removeFavorite(ownerId: string, showId: number): void {
     const collection = favoritesStore.getCollection(ownerId);
 
-    if (!collection) {
+    if (!collection?.[showId]) {
         return;
     }
 

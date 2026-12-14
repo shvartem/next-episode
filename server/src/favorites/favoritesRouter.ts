@@ -2,6 +2,7 @@ import {Router} from 'express';
 import {getRequestSession} from '../auth/getRequestSession.ts';
 import type {FavoriteResult, FavoritesResult} from '../../../shared/favorites.ts';
 import {favoritesPresenter} from './favoritesPresenter.ts';
+import {parseShowId} from './utils/parseShowId.ts';
 
 interface OwnerLocals {
     ownerId: string;
@@ -24,14 +25,15 @@ favoritesRouter.use<unknown, unknown, unknown, unknown, OwnerLocals>((req, res, 
 });
 
 favoritesRouter.param('showId', (_req, res, next, value: string) => {
-    const showId = Number(value);
+    const showId = parseShowId(value);
 
-    if (!/^\d+$/.test(value) || !Number.isSafeInteger(showId) || showId < 1) {
+    if (showId === null) {
         res.status(400).json({error: 'Invalid show ID'});
 
         return;
     }
 
+    res.locals.showId = showId;
     next();
 });
 
@@ -39,12 +41,14 @@ favoritesRouter.get<unknown, FavoritesResult, unknown, unknown, OwnerLocals>('/'
     res.json(favoritesPresenter.list(res.locals.ownerId));
 });
 
-type ShowParams = {showId: string};
+interface ShowLocals extends OwnerLocals {
+    showId: number;
+}
+
 type MutationResult = FavoriteResult | {error: string};
 
-favoritesRouter.put<ShowParams, MutationResult, unknown, unknown, OwnerLocals>('/:showId', async (req, res) => {
-    const {ownerId} = res.locals;
-    const showId = Number(req.params.showId);
+favoritesRouter.put<unknown, MutationResult, unknown, unknown, ShowLocals>('/:showId', async (_req, res) => {
+    const {ownerId, showId} = res.locals;
 
     try {
         const result = await favoritesPresenter.add(ownerId, showId);
@@ -61,7 +65,7 @@ favoritesRouter.put<ShowParams, MutationResult, unknown, unknown, OwnerLocals>('
     }
 });
 
-favoritesRouter.delete<ShowParams, never, unknown, unknown, OwnerLocals>('/:showId', (req, res) => {
-    favoritesPresenter.remove(res.locals.ownerId, Number(req.params.showId));
+favoritesRouter.delete<unknown, never, unknown, unknown, ShowLocals>('/:showId', (_req, res) => {
+    favoritesPresenter.remove(res.locals.ownerId, res.locals.showId);
     res.status(204).end();
 });

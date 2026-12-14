@@ -1,8 +1,9 @@
-import type {Show} from '../../../shared/shows.ts';
-import type {TvMazeShow} from './types.ts';
+import type {Show} from '../../../../../shared/shows.ts';
+import type {TvMazeShow} from '../types.ts';
+import {isValidShow} from './isValidShow.ts';
 
 export function toShow(show: TvMazeShow): Show {
-    return {
+    const result = {
         id: show.id,
         name: show.name,
         genres: show.genres,
@@ -17,4 +18,10 @@ export function toShow(show: TvMazeShow): Show {
         premiereCountry: show.network?.country?.name ?? show.webChannel?.country?.name ?? show.dvdCountry?.name ?? null,
         summary: show.summary,
     };
+
+    if (!isValidShow(result)) {
+        throw new Error('TVmaze returned invalid show data');
+    }
+
+    return result;
 }

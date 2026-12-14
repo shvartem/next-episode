@@ -1,7 +1,5 @@
-import type {Show} from '../../../shared/shows.ts';
-import {log} from '../log.ts';
-import {toShow} from './toShow.ts';
-import type {TvMazeSearchResult} from './types.ts';
+import type {Show} from '../../../../shared/shows.ts';
+import {log} from '../../log.ts';
 
 const TTL = 5 * 60 * 1000;
 
@@ -12,21 +10,7 @@ interface Entry {
 
 const cache: Record<string, Entry> = {};
 
-async function fetchShows(url: URL): Promise<Show[]> {
-    const response = await fetch(url, {signal: AbortSignal.timeout(15000)});
-
-    if (!response.ok) {
-        throw new Error(`TVmaze returned ${response.status}`);
-    }
-
-    const data = await response.json() as TvMazeSearchResult[];
-
-    return data.map(({show}) => toShow(show));
-}
-
-export function searchTvMaze(query: string): Promise<Show[]> {
-    const url = new URL('https://api.tvmaze.com/search/shows');
-    url.searchParams.set('q', query.trim());
+export function getCachedSearch(url: URL, load: (url: URL) => Promise<Show[]>): Promise<Show[]> {
     const key = url.href;
     const existing = cache[key];
 
@@ -39,7 +23,7 @@ export function searchTvMaze(query: string): Promise<Show[]> {
 
     log('INFO', 'TVmaze', `Cache miss | GET ${url.pathname}${url.search}`);
     const started = performance.now();
-    const entry: Entry = {result: fetchShows(url), expiresAt: Infinity};
+    const entry: Entry = {result: load(url), expiresAt: Infinity};
     cache[key] = entry;
 
     entry.result.then((shows) => {

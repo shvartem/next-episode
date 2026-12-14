@@ -1,4 +1,4 @@
-import type {SearchQuery, SearchResult} from '../../../../shared/shows';
+import type {SearchQuery, SearchResult} from '#/shared/shows';
 import {api} from './api';
 
 export const showsRepository = {

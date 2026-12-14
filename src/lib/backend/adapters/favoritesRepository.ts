@@ -1,4 +1,4 @@
-import type {FavoriteResult, FavoritesResult} from '../../../../shared/favorites';
+import type {FavoriteResult, FavoritesResult} from '#/shared/favorites';
 import {api} from './api';
 import type {RequestOptions} from '../core/types';
 

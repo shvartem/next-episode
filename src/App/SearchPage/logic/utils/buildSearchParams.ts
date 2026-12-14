@@ -1,4 +1,4 @@
-import type {SearchQuery} from '../../../../../shared/shows';
+import type {SearchQuery} from '#/shared/shows';
 
 export const buildSearchParams = (params: URLSearchParams, next: SearchQuery) => {
     const nextParams = new URLSearchParams(params);

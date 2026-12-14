@@ -1,5 +1,5 @@
 import {create} from 'zustand';
-import type {Show} from '../../shared/shows';
+import type {Show} from '#/shared/shows';
 
 export interface FavoritesState {
     items: Show[] | null;

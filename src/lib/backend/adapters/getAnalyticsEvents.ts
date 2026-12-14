@@ -1,4 +1,4 @@
-import type {StoredAnalyticsEvent} from '../../../../shared/analytics';
+import type {StoredAnalyticsEvent} from '#/shared/analytics';
 import {api} from './api';
 
 export function getAnalyticsEvents(token: string, signal: AbortSignal) {

@@ -1,5 +1,5 @@
-import {featureFlagsSnapshotType} from '../../../../shared/sseMessages';
-import type {SSEMessage} from '../../../../shared/sseMessages';
+import {featureFlagsSnapshotType} from '#/shared/sseMessages';
+import type {SSEMessage} from '#/shared/sseMessages';
 import {createSSE} from '~/lib/events';
 import {apiBaseUrl} from './api';
 

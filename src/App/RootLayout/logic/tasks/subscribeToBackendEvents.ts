@@ -1,4 +1,4 @@
-import {featureFlagsSnapshotType} from '../../../../../shared/sseMessages';
+import {featureFlagsSnapshotType} from '#/shared/sseMessages';
 import {subscribeToEvents} from '~/lib/backend';
 import {useFeatureFlagsStore} from '~/stores/featureFlagsStore';
 

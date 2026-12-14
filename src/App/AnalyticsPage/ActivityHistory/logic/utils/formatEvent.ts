@@ -1,4 +1,4 @@
-import type {AnalyticsEvent} from '../../../../../../shared/analytics';
+import type {AnalyticsEvent} from '#/shared/analytics';
 
 const screens = {
     search: 'Поиск',

@@ -1,4 +1,4 @@
-import type {SearchQuery} from '../../../../../shared/shows.ts';
+import type {SearchQuery} from '#/shared/shows.ts';
 import {searchTvMaze} from '../../../lib/tvmaze/index.ts';
 import {countGenres} from './countGenres.ts';
 import {paginateShows} from './paginateShows.ts';

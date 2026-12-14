@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import type {Session} from '../../shared/auth.ts';
+import type {Session} from '#/shared/auth.ts';
 import {setupTestServer} from './setupTestServer.ts';
 
 const apiUrl = setupTestServer();

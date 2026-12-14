@@ -1,4 +1,4 @@
-import type {Show} from '../../../../shared/shows.ts';
+import type {Show} from '#/shared/shows.ts';
 import {getCachedSearch} from './searchCache.ts';
 import {TvMazeError} from './TvMazeError.ts';
 import {fetchTvMaze} from './utils/fetchTvMaze.ts';

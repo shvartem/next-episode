@@ -1,4 +1,4 @@
-import type {Session} from '../../../../shared/auth.ts';
+import type {Session} from '#/shared/auth.ts';
 import {sessionsStore} from '../sessionsStore.ts';
 import {toSession} from '../utils/toSession.ts';
 

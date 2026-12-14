@@ -1,4 +1,4 @@
-import type {Show} from '../../../../../shared/shows';
+import type {Show} from '#/shared/shows';
 
 export const mergeFavoriteItems = (initialItems: Show[] | null, items: Show[] | null) => {
     const visibleItems = new Map((initialItems ?? []).map((item) => [item.id, item]));

@@ -1,5 +1,5 @@
 import {TvMazeError} from '../TvMazeError.ts';
-import type {Show} from '../../../../../shared/shows.ts';
+import type {Show} from '#/shared/shows.ts';
 import type {TvMazeShow} from '../types.ts';
 import {isValidShow} from './isValidShow.ts';
 

@@ -1,4 +1,4 @@
-import type {StoredAnalyticsEvent} from '../../../../../shared/analytics';
+import type {StoredAnalyticsEvent} from '#/shared/analytics';
 import type {UserGroup} from '../../types';
 
 export function groupEventsByUser(events: StoredAnalyticsEvent[]) {

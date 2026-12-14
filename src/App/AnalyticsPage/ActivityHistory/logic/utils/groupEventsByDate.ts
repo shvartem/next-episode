@@ -1,4 +1,4 @@
-import type {StoredAnalyticsEvent} from '../../../../../../shared/analytics';
+import type {StoredAnalyticsEvent} from '#/shared/analytics';
 import type {HistoryEvent} from '../../types';
 import {formatEvent} from './formatEvent';
 import {formatTimestamp} from './formatTimestamp';

@@ -1,5 +1,5 @@
 import {useSearchParams} from 'react-router';
-import type {SearchQuery} from '../../../../shared/shows';
+import type {SearchQuery} from '#/shared/shows';
 import {buildSearchParams} from './utils/buildSearchParams';
 import {readPage} from './utils/readPage';
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import type {StoredAnalyticsEvent} from '../../shared/analytics.ts';
-import type {Session} from '../../shared/auth.ts';
+import type {StoredAnalyticsEvent} from '#/shared/analytics.ts';
+import type {Session} from '#/shared/auth.ts';
 import {setupTestServer} from './setupTestServer.ts';
 
 const url = setupTestServer();

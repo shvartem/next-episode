@@ -1,4 +1,4 @@
-import type {SearchQuery, SearchResult} from '../../../shared/shows.ts';
+import type {SearchQuery, SearchResult} from '#/shared/shows.ts';
 import {searchShows} from './tasks/searchShows/index.ts';
 import {formatGenres} from './utils/formatGenres.ts';
 

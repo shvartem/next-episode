@@ -1,5 +1,5 @@
 import {track} from '~/lib/analytics';
-import type {SearchQuery, SearchResult} from '../../../../../shared/shows';
+import type {SearchQuery, SearchResult} from '#/shared/shows';
 import {showsRepository} from '~/lib/backend';
 
 type SearchTaskResult =

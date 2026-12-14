@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useState} from 'react';
-import type {StoredAnalyticsEvent} from '../../../../shared/analytics';
+import type {StoredAnalyticsEvent} from '#/shared/analytics';
 import {useSessionStore} from '~/stores/sessionStore';
 import {loadAnalytics} from './tasks/loadAnalytics';
 import {groupEventsByUser} from './utils/groupEventsByUser';

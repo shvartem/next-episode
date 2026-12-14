@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import type {SearchResult} from '../../shared/shows.ts';
+import type {SearchResult} from '#/shared/shows.ts';
 import {show, tvMazeShow} from './favoriteShowFixture.ts';
 import {setupTestServer} from './setupTestServer.ts';
 

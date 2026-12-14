@@ -1,6 +1,6 @@
 import type {RequestHandler} from 'express';
-import {featureFlagsSnapshotType} from '../../../shared/sseMessages.ts';
-import type {FeatureFlagsPayload} from '../../../shared/sseMessages.ts';
+import {featureFlagsSnapshotType} from '#/shared/sseMessages.ts';
+import type {FeatureFlagsPayload} from '#/shared/sseMessages.ts';
 import {featureFlagsStore} from '../featureFlags/featureFlagsStore.ts';
 import {formatSSEMessage} from './utils/formatSSEMessage.ts';
 

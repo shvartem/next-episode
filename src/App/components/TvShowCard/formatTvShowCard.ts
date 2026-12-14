@@ -1,4 +1,4 @@
-import type {Show} from '../../../../shared/shows';
+import type {Show} from '#/shared/shows';
 
 const getPlainText = (html: string) => {
     const htmlWithSpaces = html.replace(/<\/p>|<br\s*\/?>/gi, ' ');

@@ -1,4 +1,4 @@
-import type {Session} from '../../../../shared/auth';
+import type {Session} from '#/shared/auth';
 import {api} from './api';
 
 export const sessionRepository = {

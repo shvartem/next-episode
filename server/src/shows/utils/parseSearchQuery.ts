@@ -1,4 +1,4 @@
-import type {SearchQuery} from '../../../../shared/shows.ts';
+import type {SearchQuery} from '#/shared/shows.ts';
 import {parsePositiveInteger} from '../../lib/numbers/parsePositiveInteger.ts';
 
 export function parseSearchQuery(query: Record<string, unknown>): SearchQuery | null {

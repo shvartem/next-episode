@@ -1,4 +1,4 @@
-import type {Show} from '../../../../../shared/shows.ts';
+import type {Show} from '#/shared/shows.ts';
 
 export function countGenres(shows: readonly Show[]): Map<string, number> {
     const counts = new Map<string, number>();

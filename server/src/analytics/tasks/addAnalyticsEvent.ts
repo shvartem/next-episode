@@ -1,5 +1,5 @@
 import {createHmac, randomBytes} from 'node:crypto';
-import type {AnalyticsEvent} from '../../../../shared/analytics.ts';
+import type {AnalyticsEvent} from '#/shared/analytics.ts';
 import {analyticsStore} from '../analyticsStore.ts';
 
 interface Visitor {

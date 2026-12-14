@@ -2,7 +2,7 @@ import {Router} from 'express';
 import {TvMazeError} from '../lib/tvmaze/index.ts';
 import {createCorsPreflight} from '../middleware/cors/createCorsPreflight.ts';
 import {getRequestSession} from '../auth/getRequestSession.ts';
-import type {FavoriteResult, FavoritesResult} from '../../../shared/favorites.ts';
+import type {FavoriteResult, FavoritesResult} from '#/shared/favorites.ts';
 import {favoritesPresenter} from './favoritesPresenter.ts';
 import {parsePositiveInteger} from '../lib/numbers/parsePositiveInteger.ts';
 

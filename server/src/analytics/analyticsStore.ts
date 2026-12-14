@@ -1,4 +1,4 @@
-import type {AnalyticsEvent, StoredAnalyticsEvent} from '../../../shared/analytics.ts';
+import type {AnalyticsEvent, StoredAnalyticsEvent} from '#/shared/analytics.ts';
 
 type Identity = Pick<StoredAnalyticsEvent, 'visitorId' | 'userId'>;
 

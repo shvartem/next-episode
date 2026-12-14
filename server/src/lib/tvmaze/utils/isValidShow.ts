@@ -1,4 +1,4 @@
-import type {Show} from '../../../../../shared/shows.ts';
+import type {Show} from '#/shared/shows.ts';
 
 export function isValidShow(show: Show): boolean {
     const requiredStrings = [show.name, show.url, show.status, show.type];

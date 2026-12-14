@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {EventEmitter, once} from 'node:events';
 import {test} from 'node:test';
 import type {Request, Response} from 'express';
+import {createSession} from '../src/auth/tasks/createSession.ts';
 import {streamEvents} from '../src/events/streamEvents.ts';
 import {featureFlagsStore} from '../src/featureFlags/featureFlagsStore.ts';
 import {setupTestServer} from './setupTestServer.ts';
@@ -85,7 +86,9 @@ test('SSE sends the initial snapshot and broadcasts updates to multiple clients'
         assert.deepEqual(await first(), snapshotMessage(false));
         assert.deepEqual(await second(), snapshotMessage(false));
 
-        const write = await fetch(flagUrl(), {signal, headers: {'Sec-Fetch-Site': 'cross-site'}});
+        const {token} = createSession('admin@example.com');
+        const headers = {Authorization: `Bearer ${token}`};
+        const write = await fetch(flagUrl(), {signal, headers: {...headers, 'Sec-Fetch-Site': 'cross-site'}});
         assert.equal(write.status, 200);
         assert.deepEqual(await write.json(), {name: 'isNewCardDesign', enabled: true});
         assert.deepEqual(await first(), snapshotMessage(true));
@@ -93,7 +96,7 @@ test('SSE sends the initial snapshot and broadcasts updates to multiple clients'
 
         const late = await connect(signal);
         assert.deepEqual(await late(), snapshotMessage(true));
-        assert.equal((await fetch(flagUrl('?enabled=false'), {signal})).status, 200);
+        assert.equal((await fetch(flagUrl('?enabled=false'), {signal, headers})).status, 200);
         assert.deepEqual(await first(), snapshotMessage(false));
         assert.deepEqual(await second(), snapshotMessage(false));
     } finally {

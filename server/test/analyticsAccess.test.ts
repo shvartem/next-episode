@@ -10,10 +10,11 @@ async function login(email: string, expectedAccess: boolean) {
     const response = await fetch(url('/session'), {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({email, canReadAnalytics: !expectedAccess}),
+        body: JSON.stringify({email, canReadAnalytics: !expectedAccess, canManageFeatureFlags: !expectedAccess}),
     });
     const session = await response.json() as Session;
     assert.equal(session.canReadAnalytics, expectedAccess);
+    assert.equal(session.canManageFeatureFlags, expectedAccess);
     const headers = {Authorization: `Bearer ${session.token}`};
     const restored = await fetch(url('/session'), {headers});
     assert.deepEqual(await restored.json(), session);

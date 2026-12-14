@@ -1,4 +1,6 @@
 import {Router} from 'express';
+import {getRequestSession} from '../auth/getRequestSession.ts';
+import {createCorsPreflight} from '../middleware/cors/createCorsPreflight.ts';
 import {featureFlagsStore} from './featureFlagsStore.ts';
 import {setFeatureFlag} from './tasks/setFeatureFlag.ts';
 import {parseEnabled} from './utils/parseEnabled.ts';
@@ -15,8 +17,23 @@ featureFlagsRouter.get('/', (_req, res) => {
 });
 
 featureFlagsRouter.route(['/set/:name', '/:name'])
+    .options(createCorsPreflight({methods: ['GET'], headers: ['Authorization']}))
     .head((_req, res) => res.set('Allow', 'GET').status(405).end())
     .get<{name: string}>((req, res) => {
+        const session = getRequestSession(req);
+
+        if (!session) {
+            res.status(401).json({error: 'Login required'});
+
+            return;
+        }
+
+        if (!session.canManageFeatureFlags) {
+            res.status(403).json({error: 'Access denied'});
+
+            return;
+        }
+
         if (req.get('Sec-Purpose') || req.get('Purpose')) {
             res.status(403).json({error: 'Feature flag writes are disabled for speculative requests'});
 

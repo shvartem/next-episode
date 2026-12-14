@@ -80,5 +80,7 @@ export const useRootLayout = () => {
 
     const showAnalytics = session?.canReadAnalytics === true;
 
-    return {favoritesLabel, loginState, email, isLoggingOut, handleLogout, showAnalytics};
+    const showSettings = session?.canManageFeatureFlags === true;
+
+    return {favoritesLabel, loginState, email, isLoggingOut, handleLogout, showAnalytics, showSettings};
 };

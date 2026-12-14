@@ -1,8 +1,10 @@
 import express from 'express';
+import {getRequestSession} from '../auth/getRequestSession.ts';
 import {createCorsPreflight} from '../middleware/cors/createCorsPreflight.ts';
-import {getUserId} from './getUserId.ts';
 import {analyticsStore} from './analyticsStore.ts';
-import {isAnalyticsEvent} from './isAnalyticsEvent.ts';
+import {addAnalyticsEvent} from './tasks/addAnalyticsEvent.ts';
+import {isAnalyticsEvent} from './utils/isAnalyticsEvent.ts';
+import {isValidVisitorId} from './utils/isValidVisitorId.ts';
 
 export const analyticsRouter = express.Router();
 
@@ -14,15 +16,15 @@ analyticsRouter.options('/', createCorsPreflight({
 
 analyticsRouter.post('/', express.json({limit: '2kb'}), (req, res) => {
     const visitorId = req.get('X-Visitor-Id') ?? null;
-    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-    if (!isAnalyticsEvent(req.body) || (visitorId !== null && !uuid.test(visitorId))) {
+    if (!isAnalyticsEvent(req.body) || !isValidVisitorId(visitorId)) {
         res.sendStatus(400);
 
         return;
     }
 
-    analyticsStore.add(req.body, {visitorId, userId: getUserId(req)});
+    const session = getRequestSession(req);
+    addAnalyticsEvent(req.body, {visitorId, email: session?.email ?? null});
     res.sendStatus(204);
 });
 

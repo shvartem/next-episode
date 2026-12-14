@@ -1,4 +1,4 @@
-import {eventProperties, type AnalyticsEvent} from '../../../shared/analytics.ts';
+import {eventProperties, type AnalyticsEvent} from '../../../../shared/analytics.ts';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null && !Array.isArray(value);

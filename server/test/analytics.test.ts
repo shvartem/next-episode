@@ -67,6 +67,29 @@ test('analytics links visits and accounts without storing credentials', async ()
     assert.ok(!JSON.stringify(events).includes(first.token));
 });
 
+test('analytics requires positive pages and show IDs but accepts zero results', async () => {
+    const invalid = [
+        {name: 'search_started', properties: {page: 0}},
+        {name: 'search_completed', properties: {page: 0, totalCount: 0}},
+        {name: 'search_failed', properties: {page: 0, reason: 'network'}},
+        {name: 'pagination_changed', properties: {from: 0, to: 1, via: 'next'}},
+        {name: 'pagination_changed', properties: {from: 1, to: 0, via: 'previous'}},
+        {name: 'show_link_clicked', properties: {showId: 0, screen: 'search', design: 'new'}},
+        {name: 'favorite_updated', properties: {showId: 0, action: 'add'}},
+    ];
+    const headers = {'X-Visitor-Id': randomUUID()};
+
+    for (const event of invalid) {
+        assert.equal((await send(event, headers)).status, 400, event.name);
+    }
+
+    const empty = {name: 'search_completed', properties: {page: 1, totalCount: 0}};
+    assert.equal((await send(empty, headers)).status, 204);
+    const saved = analyticsStore.getAll().filter(item => item.visitorId === headers['X-Visitor-Id']);
+    assert.equal(saved.length, 1);
+    assert.deepEqual(saved[0].properties, empty.properties);
+});
+
 test('analytics keeps the latest 10000 events in order', () => {
     for (let page = 1; page <= 10_001; page++) {
         analyticsStore.add({name: 'search_started', properties: {page}}, {visitorId: null, userId: null});

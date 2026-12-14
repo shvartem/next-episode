@@ -1,5 +1,7 @@
 import {Router} from 'express';
 import {featureFlagsStore} from './featureFlagsStore.ts';
+import {setFeatureFlag} from './tasks/setFeatureFlag.ts';
+import {parseEnabled} from './utils/parseEnabled.ts';
 
 export const featureFlagsRouter = Router();
 
@@ -14,7 +16,7 @@ featureFlagsRouter.get('/', (_req, res) => {
 
 featureFlagsRouter.route(['/set/:name', '/:name'])
     .head((_req, res) => res.set('Allow', 'GET').status(405).end())
-    .get((req, res) => {
+    .get<{name: string}>((req, res) => {
         if (req.get('Sec-Purpose') || req.get('Purpose')) {
             res.status(403).json({error: 'Feature flag writes are disabled for speculative requests'});
 
@@ -22,21 +24,21 @@ featureFlagsRouter.route(['/set/:name', '/:name'])
         }
 
         const {name} = req.params;
-        const {enabled} = req.query;
+        const enabled = parseEnabled(req.query.enabled);
 
-        if (enabled !== 'true' && enabled !== 'false') {
+        if (enabled === null) {
             res.status(400).json({error: 'Expected enabled=true or enabled=false'});
 
             return;
         }
 
-        const value = enabled === 'true';
+        const flagExists = setFeatureFlag(name, enabled);
 
-        if (typeof name !== 'string' || !featureFlagsStore.set(name, value)) {
+        if (!flagExists) {
             res.status(404).json({error: 'Unknown feature flag'});
 
             return;
         }
 
-        res.json({name, enabled: value});
+        res.json({name, enabled});
     });

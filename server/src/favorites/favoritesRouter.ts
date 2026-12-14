@@ -1,5 +1,5 @@
 import {Router} from 'express';
-import {getSession} from '../auth/sessions.ts';
+import {getRequestSession} from '../auth/getRequestSession.ts';
 import type {FavoriteResult, FavoritesResult} from '../../../shared/favorites.ts';
 import {favoritesPresenter} from './favoritesPresenter.ts';
 
@@ -11,7 +11,7 @@ export const favoritesRouter = Router();
 
 favoritesRouter.use<unknown, unknown, unknown, unknown, OwnerLocals>((req, res, next) => {
     res.set('Cache-Control', 'no-store');
-    const session = getSession(req);
+    const session = getRequestSession(req);
 
     if (!session) {
         res.status(401).json({error: 'Login required'});

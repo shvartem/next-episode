@@ -26,6 +26,28 @@ test('email login creates a session that logout revokes', async () => {
     assert.equal((await fetch(apiUrl('/session'), {headers})).status, 401);
 });
 
+test('logout ignores non-Bearer headers and repeated requests', async () => {
+    const url = apiUrl('/session');
+    const response = await fetch(url, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: 'logout@example.com'}),
+    });
+    const {token} = await response.json() as Session;
+    const headers = {Authorization: `bearer ${token}`};
+
+    await fetch(url, {method: 'DELETE', headers: {Authorization: `Basic ${token}`}});
+    assert.equal((await fetch(url, {headers})).status, 200);
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+        const result = await fetch(url, {method: 'DELETE', headers});
+        assert.equal(result.status, 200);
+        assert.equal(await result.json(), null);
+    }
+
+    assert.equal((await fetch(url, {headers})).status, 401);
+});
+
 test('GitHub Pages can send session and favorites headers', async () => {
     const origin = 'https://shvartem.github.io';
     const routes = [

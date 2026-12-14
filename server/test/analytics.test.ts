@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {createSession, deleteSession} from '../src/auth/sessions.ts';
 import {test} from 'node:test';
 import {analyticsStore} from '../src/analytics/analyticsStore.ts';
+import {createSession} from '../src/auth/tasks/createSession.ts';
+import {deleteSession} from '../src/auth/tasks/deleteSession.ts';
 import {setupTestServer} from './setupTestServer.ts';
 
 const url = setupTestServer();

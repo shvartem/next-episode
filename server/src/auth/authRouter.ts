@@ -1,5 +1,9 @@
 import {json, Router} from 'express';
-import {createSession, deleteSession, getSession} from './sessions.ts';
+import {getBearerToken} from './utils/getBearerToken.ts';
+import {getRequestSession} from './getRequestSession.ts';
+import {parseEmail} from './utils/parseEmail.ts';
+import {createSession} from './tasks/createSession.ts';
+import {deleteSession} from './tasks/deleteSession.ts';
 
 export const authRouter = Router();
 
@@ -9,9 +13,9 @@ authRouter.use((_req, res, next) => {
 });
 
 authRouter.post('/', json(), (req, res) => {
-    const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+    const email = parseEmail(req.body?.email);
 
-    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email === null) {
         res.status(400).json({error: 'Invalid email'});
 
         return;
@@ -21,7 +25,7 @@ authRouter.post('/', json(), (req, res) => {
 });
 
 authRouter.get('/', (req, res) => {
-    const session = getSession(req);
+    const session = getRequestSession(req);
 
     if (!session) {
         res.status(401).json({error: 'Login required'});
@@ -33,10 +37,10 @@ authRouter.get('/', (req, res) => {
 });
 
 authRouter.delete('/', (req, res) => {
-    const session = getSession(req);
+    const token = getBearerToken(req);
 
-    if (session) {
-        deleteSession(session.token);
+    if (token) {
+        deleteSession(token);
     }
 
     res.json(null);

@@ -1,4 +1,5 @@
 import {Router} from 'express';
+import {createCorsPreflight} from '../middleware/cors/createCorsPreflight.ts';
 import {getRequestSession} from '../auth/getRequestSession.ts';
 import type {FavoriteResult, FavoritesResult} from '../../../shared/favorites.ts';
 import {favoritesPresenter} from './favoritesPresenter.ts';
@@ -9,6 +10,11 @@ interface OwnerLocals {
 }
 
 export const favoritesRouter = Router();
+
+favoritesRouter.use(createCorsPreflight({
+    methods: ['GET', 'PUT', 'DELETE'],
+    headers: ['Authorization'],
+}));
 
 favoritesRouter.use<unknown, unknown, unknown, unknown, OwnerLocals>((req, res, next) => {
     res.set('Cache-Control', 'no-store');

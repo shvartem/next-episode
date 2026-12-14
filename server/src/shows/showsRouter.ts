@@ -4,7 +4,7 @@ import {parseSearchQuery} from './utils/parseSearchQuery.ts';
 
 export const showsRouter = Router();
 
-showsRouter.get('/shows', async (req, res) => {
+showsRouter.get('/', async (req, res) => {
     const query = parseSearchQuery(req.query);
 
     if (query === null) {

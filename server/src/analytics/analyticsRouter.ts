@@ -1,15 +1,16 @@
 import express from 'express';
+import {createCorsPreflight} from '../middleware/cors/createCorsPreflight.ts';
 import {getUserId} from './getUserId.ts';
 import {analyticsStore} from './analyticsStore.ts';
 import {isAnalyticsEvent} from './isAnalyticsEvent.ts';
 
 export const analyticsRouter = express.Router();
 
-analyticsRouter.options('/', (_req, res) => {
-    res.set('Access-Control-Allow-Methods', 'POST');
-    res.set('Access-Control-Allow-Headers', 'Authorization, Content-Type, X-Visitor-Id');
-    res.sendStatus(204);
-});
+analyticsRouter.options('/', createCorsPreflight({
+    methods: ['POST'],
+    headers: ['Authorization', 'Content-Type', 'X-Visitor-Id'],
+    handlePlainOptions: true,
+}));
 
 analyticsRouter.post('/', express.json({limit: '2kb'}), (req, res) => {
     const visitorId = req.get('X-Visitor-Id') ?? null;

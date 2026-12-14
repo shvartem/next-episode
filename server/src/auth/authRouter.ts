@@ -1,4 +1,5 @@
 import {json, Router} from 'express';
+import {createCorsPreflight} from '../middleware/cors/createCorsPreflight.ts';
 import {getBearerToken} from './utils/getBearerToken.ts';
 import {getRequestSession} from './getRequestSession.ts';
 import {parseEmail} from './utils/parseEmail.ts';
@@ -6,6 +7,11 @@ import {createSession} from './tasks/createSession.ts';
 import {deleteSession} from './tasks/deleteSession.ts';
 
 export const authRouter = Router();
+
+authRouter.use(createCorsPreflight({
+    methods: ['GET', 'POST', 'DELETE'],
+    headers: ['Authorization', 'Content-Type'],
+}));
 
 authRouter.use((_req, res, next) => {
     res.set('Cache-Control', 'no-store');

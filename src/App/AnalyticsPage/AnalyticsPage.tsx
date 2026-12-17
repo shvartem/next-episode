@@ -4,7 +4,11 @@ import {ActivityHistory} from './ActivityHistory/ActivityHistory';
 import styles from './AnalyticsPage.module.css';
 
 export function AnalyticsPage() {
-    const {isLoggedIn, canReadAnalytics, status, users, selected, retry} = useAnalyticsPage();
+    const {isRestoringSession, isLoggedIn, canReadAnalytics, status, users, selected, retry} = useAnalyticsPage();
+
+    if (isRestoringSession) {
+        return <main><p role="status">Восстановление сессии…</p></main>;
+    }
 
     if (!isLoggedIn) {
         return <main>Log in to view analytics.</main>;

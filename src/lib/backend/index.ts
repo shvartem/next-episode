@@ -5,3 +5,5 @@ export {setFeatureFlag} from './adapters/featureFlagsRepository';
 export {subscribeToEvents} from './adapters/eventStream';
 export {sendAnalyticsEvent} from './adapters/sendAnalyticsEvent';
 export {getAnalyticsEvents} from './adapters/getAnalyticsEvents';
+export {HttpError} from './core/HttpError';
+export {NetworkError} from './core/NetworkError';

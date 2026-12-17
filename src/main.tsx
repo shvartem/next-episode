@@ -7,7 +7,7 @@ import './index.css';
 import {restoreSession} from './tasks/session/restoreSession';
 import {App} from './App/App';
 
- restoreSession();
+restoreSession();
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>

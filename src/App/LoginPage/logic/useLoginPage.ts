@@ -11,6 +11,7 @@ export function useLoginPage() {
     const {state} = useLocation();
     const redirectTo = getRedirectTo(state?.returnTo);
 
+    const isRestoringSession = useSessionStore((state) => state.isRestoringSession);
     const isLoggedIn = useSessionStore((state) => state.session !== null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState('');
@@ -40,5 +41,5 @@ export function useLoginPage() {
         }
     };
 
-    return {isLoggedIn, redirectTo, isSubmitting, error, handleEdit, flush, handleSubmit};
+    return {isRestoringSession, isLoggedIn, redirectTo, isSubmitting, error, handleEdit, flush, handleSubmit};
 }

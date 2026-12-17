@@ -3,7 +3,11 @@ import {useLoginPage} from './logic/useLoginPage';
 import styles from './LoginPage.module.css';
 
 export function LoginPage() {
-    const {isLoggedIn, redirectTo, isSubmitting, error, handleEdit, flush, handleSubmit} = useLoginPage();
+    const {isRestoringSession, isLoggedIn, redirectTo, isSubmitting, error, handleEdit, flush, handleSubmit} = useLoginPage();
+
+    if (isRestoringSession) {
+        return <main><p role="status">Restoring session…</p></main>;
+    }
 
     if (isLoggedIn) {
         return <Navigate to={redirectTo} replace />;

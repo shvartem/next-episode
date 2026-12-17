@@ -1,11 +1,11 @@
 import {track} from '~/lib/analytics';
 import {useState} from 'react';
-import {useFavoritesStore} from '~/stores/favoritesStore';
+import {useIsFavorite} from '~/stores/favoritesStore';
 import type {Props} from '../types';
 
 export const useFavoriteCardAction = ({show, onClick}: Props) => {
     const [isUpdating, setIsUpdating] = useState(false);
-    const isFavorite = useFavoritesStore((state) => state.items?.some((item) => item.id === show.id) ?? false);
+    const isFavorite = useIsFavorite(show.id);
 
     const handleClick = async () => {
         if (isUpdating) {

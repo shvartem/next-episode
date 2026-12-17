@@ -11,6 +11,11 @@ export async function logout() {
     }
 
     await sessionRepository.logout(session.token);
+
+    if (useSessionStore.getState().session?.token !== session.token) {
+        return;
+    }
+
     sessionTokenStorage.remove();
     useFavoritesStore.setState(useFavoritesStore.getInitialState());
     useSessionStore.setState({session: null});

@@ -1,6 +1,7 @@
 import {track} from '~/lib/analytics';
 import {useEffect, useRef, useState} from 'react';
 import {createPath, matchPath, useLocation, useMatch} from 'react-router';
+import {formatFavoritesLabel} from './utils/formatFavoritesLabel';
 import {getScreen} from './utils/getScreen';
 import {logout} from '~/tasks/session/logout';
 import {toastNotify} from '~/tasks/toastNotify';
@@ -34,6 +35,8 @@ export const useRootLayout = () => {
     const count = useFavoritesStore((state) => state.items?.length);
     const session = useSessionStore((state) => state.session);
     const token = session?.token;
+    const isRestoringSession = useSessionStore((state) => state.isRestoringSession);
+    const showLogin = !isRestoringSession && !session;
 
     useEffect(() => {
         if (!token) {
@@ -76,11 +79,11 @@ export const useRootLayout = () => {
         }
     };
 
-    const favoritesLabel = count === undefined ? 'Favorites' : `Favorites (${count})`;
+    const favoritesLabel = formatFavoritesLabel(count);
 
     const showAnalytics = session?.canReadAnalytics === true;
 
     const showSettings = session?.canManageFeatureFlags === true;
 
-    return {favoritesLabel, loginState, email, isLoggingOut, handleLogout, showAnalytics, showSettings};
+    return {favoritesLabel, loginState, email, isLoggingOut, handleLogout, showAnalytics, showSettings, showLogin};
 };

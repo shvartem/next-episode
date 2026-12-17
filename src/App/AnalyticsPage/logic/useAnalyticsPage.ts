@@ -2,11 +2,14 @@ import {useEffect, useMemo, useState} from 'react';
 import type {StoredAnalyticsEvent} from '#/shared/analytics';
 import {useSessionStore} from '~/stores/sessionStore';
 import {loadAnalytics} from './tasks/loadAnalytics';
+import {buildUserList} from './utils/buildUserList';
 import {groupEventsByUser} from './utils/groupEventsByUser';
 
 export function useAnalyticsPage() {
-    const session = useSessionStore(state => state.session);
-    const token = session?.canReadAnalytics ? session.token : null;
+    const sessionToken = useSessionStore(state => state.session?.token);
+    const canReadAnalytics = useSessionStore(state => state.session?.canReadAnalytics === true);
+    const isRestoringSession = useSessionStore(state => state.isRestoringSession);
+    const token = canReadAnalytics ? sessionToken : undefined;
     const [previousToken, setPreviousToken] = useState(token);
     const [events, setEvents] = useState<StoredAnalyticsEvent[]>([]);
     const [status, setStatus] = useState<'loading' | 'error' | 'ready'>('loading');
@@ -44,13 +47,12 @@ export function useAnalyticsPage() {
     const groups = useMemo(() => groupEventsByUser(events), [events]);
     const selected = groups.find(group => group.id === selectedId) ?? groups[0];
 
-    const users = groups.map(({id, label, events}) => ({
-        id, label, count: events.length, isSelected: id === selected.id, onSelect: () => selectUser(id),
-    }));
+    const users = buildUserList(groups, selected?.id, selectUser);
 
     return {
-        isLoggedIn: session !== null,
-        canReadAnalytics: session?.canReadAnalytics === true,
+        isRestoringSession,
+        isLoggedIn: sessionToken !== undefined,
+        canReadAnalytics,
         status,
         users,
         selected,

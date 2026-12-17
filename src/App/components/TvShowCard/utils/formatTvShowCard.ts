@@ -1,10 +1,6 @@
 import type {Show} from '#/shared/shows';
 
-const getPlainText = (html: string) => {
-    const htmlWithSpaces = html.replace(/<\/p>|<br\s*\/?>/gi, ' ');
-
-    return new DOMParser().parseFromString(htmlWithSpaces, 'text/html').body.textContent.trim();
-};
+import {getPlainText} from './getPlainText';
 
 export const formatTvShowCard = (show: Show) => {
     const details = [show.premiered?.slice(0, 4), show.status, show.type, show.language, show.channel]

@@ -1,6 +1,6 @@
 import {track} from '~/lib/analytics';
 import type {SearchQuery, SearchResult} from '#/shared/shows';
-import {showsRepository} from '~/lib/backend';
+import {NetworkError, showsRepository} from '~/lib/backend';
 
 type SearchTaskResult =
     | [error: null, result: SearchResult]
@@ -28,7 +28,7 @@ export const searchShows = async (query: SearchQuery, signal: AbortSignal): Prom
         return [null, result];
     } catch (error) {
         if (!signal.aborted) {
-            const reason = error instanceof TypeError ? 'network' : 'request';
+            const reason = error instanceof NetworkError ? 'network' : 'request';
             track({name: 'search_failed', properties: {page, reason}});
         }
 

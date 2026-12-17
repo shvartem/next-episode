@@ -7,7 +7,7 @@ import {Toast} from './Toast/Toast';
 import styles from './RootLayout.module.css';
 
 export const RootLayout = () => {
-    const {favoritesLabel, loginState, email, isLoggingOut, handleLogout, showAnalytics, showSettings} = useRootLayout();
+    const {favoritesLabel, loginState, email, isLoggingOut, handleLogout, showAnalytics, showSettings, showLogin} = useRootLayout();
 
     return (
         <div className={styles.layout}>
@@ -22,7 +22,11 @@ export const RootLayout = () => {
                             <span className={styles.email}>{email}</span>
                             <button type="button" disabled={isLoggingOut} onClick={handleLogout}>Log out</button>
                         </>
-                    ) : <NavLink to="/login" state={loginState}>Log in</NavLink>}
+                    ) : null}
+
+                    {showLogin && (
+                        <NavLink to="/login" state={loginState}>Log in</NavLink>
+                    )}
                 </nav>
 
                 {showSettings && <SettingsDialog />}

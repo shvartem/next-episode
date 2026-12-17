@@ -27,7 +27,7 @@ export const useSearchPage = () => {
     useLayoutEffect(() => {
         if (shouldLoadByLocation) {
             if (q) {
-                void runSearch({q, genre, page});
+                runSearch({q, genre, page});
             } else {
                 clearSearch();
             }

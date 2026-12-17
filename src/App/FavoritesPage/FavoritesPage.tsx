@@ -7,9 +7,13 @@ import {useFavoritesPage} from './logic/useFavoritesPage';
 import styles from './FavoritesPage.module.css';
 
 export const FavoritesPage = () => {
-    const {isLoggedIn, loginState, items, isLoading, loadError, onFavoriteClick} = useFavoritesPage();
+    const {isRestoringSession, isLoggedIn, loginState, items, isLoading, loadError, onFavoriteClick} = useFavoritesPage();
 
     const renderContent = () => {
+        if (isRestoringSession) {
+            return <p role="status">Restoring session…</p>;
+        }
+
         if (!isLoggedIn) {
             return (
                 <p>

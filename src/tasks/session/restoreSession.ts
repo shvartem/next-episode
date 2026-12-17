@@ -1,21 +1,29 @@
-import {sessionRepository} from '~/lib/backend';
+import {HttpError, sessionRepository} from '~/lib/backend';
 import {sessionTokenStorage} from '~/lib/sessionStorage';
 import {useSessionStore} from '~/stores/sessionStore';
 
 export async function restoreSession() {
-    const token = sessionTokenStorage.get();
-
-    if (!token) {
-        return;
-    }
-
     try {
-        const session = await sessionRepository.get(token);
+        const token = sessionTokenStorage.get();
 
-        if (sessionTokenStorage.get() === token) {
-            useSessionStore.setState({session});
+        if (!token) {
+            return;
         }
-    } catch {
-        // Keep the app available for browsing if the session cannot be restored.
+
+        const session = await sessionRepository.get(token).catch((error: unknown) => {
+            if (error instanceof HttpError && error.status === 401 && sessionTokenStorage.get() === token) {
+                sessionTokenStorage.remove();
+            }
+
+            return null;
+        });
+
+        if (session && sessionTokenStorage.get() === token) {
+            useSessionStore.setState({session, isRestoringSession: false});
+        }
+    } finally {
+        if (useSessionStore.getState().isRestoringSession) {
+            useSessionStore.setState({isRestoringSession: false});
+        }
     }
 }

@@ -1,5 +1,5 @@
 import {useShowLink} from '../../hooks/useShowLink';
-import {formatTvShowCard} from '../../formatTvShowCard';
+import {formatTvShowCard} from '../../utils/formatTvShowCard';
 import type {Props} from '../types';
 
 export const useNewTvShowCard = ({card}: Props) => {

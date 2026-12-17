@@ -1,4 +1,4 @@
-import type {FavoritesResult} from '../../../shared/favorites.ts';
+import type {FavoritesResult} from '#/shared/favorites.ts';
 
 import {addFavorite} from './tasks/addFavorite.ts';
 import {getFavorites} from './tasks/getFavorites.ts';

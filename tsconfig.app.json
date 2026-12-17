@@ -18,7 +18,8 @@
 
     /* Aliases */
     "paths": {
-      "~/*": ["./src/*"]
+      "~/*": ["./src/*"],
+      "#/shared/*": ["./shared/*"]
     },
 
     /* Linting */

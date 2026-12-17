@@ -1,7 +1,16 @@
+import {track} from '~/lib/analytics';
 import type {Props} from '../types';
 
 export const usePagination = (props: Props) => {
     const {page, pagesCount, onChange} = props;
+
+    const changePage = (to: number, via: 'previous' | 'next' | 'number') => {
+        if (page !== to) {
+            track({name: 'pagination_changed', properties: {from: page, to, via}});
+        }
+
+        onChange(to);
+    };
 
     const pages = Array.from({length: pagesCount}, (_, index) => {
         const value = index + 1;
@@ -10,7 +19,7 @@ export const usePagination = (props: Props) => {
             value,
             label: `Page ${value}`,
             isCurrent: value === page,
-            handleClick: () => onChange(value),
+            handleClick: () => changePage(value, 'number'),
         };
     });
 
@@ -19,7 +28,7 @@ export const usePagination = (props: Props) => {
         pages,
         isFirst: page === 1,
         isLast: page === pagesCount,
-        handlePrevious: () => onChange(page - 1),
-        handleNext: () => onChange(page + 1),
+        handlePrevious: () => changePage(page - 1, 'previous'),
+        handleNext: () => changePage(page + 1, 'next'),
     };
 };

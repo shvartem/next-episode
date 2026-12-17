@@ -1,22 +1,17 @@
+import {track, useInputAnalytics} from '~/lib/analytics';
 import {useState} from 'react';
 import type {FormEvent} from 'react';
-import {matchPath, parsePath, useLocation} from 'react-router';
+import {useLocation} from 'react-router';
 import {useSessionStore} from '~/stores/sessionStore';
-import {login} from '~/tasks/login';
+import {login} from '~/tasks/session/login';
+import {getRedirectTo} from './utils/getRedirectTo';
 
 export function useLoginPage() {
+    const {handleEdit, flush} = useInputAnalytics('email');
     const {state} = useLocation();
-    const returnTo: unknown = state?.returnTo;
-    const pathname = typeof returnTo === 'string' ? parsePath(returnTo).pathname : undefined;
-    const redirectTo =
-        typeof returnTo === 'string' &&
-        pathname?.startsWith('/') &&
-        !pathname.startsWith('//') &&
-        !pathname.includes('\\') &&
-        !matchPath('/login', pathname)
-            ? returnTo
-            : '/';
+    const redirectTo = getRedirectTo(state?.returnTo);
 
+    const isRestoringSession = useSessionStore((state) => state.isRestoringSession);
     const isLoggedIn = useSessionStore((state) => state.session !== null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState('');
@@ -30,17 +25,21 @@ export function useLoginPage() {
             return;
         }
 
+        flush();
+        track({name: 'login_submitted', properties: {}});
         setIsSubmitting(true);
         setError('');
 
         try {
             await login(email);
+            track({name: 'login_succeeded', properties: {}});
         } catch {
+            track({name: 'login_failed', properties: {}});
             setError('Could not log in. Check your email and try again.');
         } finally {
             setIsSubmitting(false);
         }
     };
 
-    return {isLoggedIn, redirectTo, isSubmitting, error, handleSubmit};
+    return {isRestoringSession, isLoggedIn, redirectTo, isSubmitting, error, handleEdit, flush, handleSubmit};
 }

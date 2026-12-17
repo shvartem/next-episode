@@ -1,7 +1,10 @@
 import {Router} from 'express';
-import {getSession} from '../auth/sessions.ts';
-import type {FavoriteResult, FavoritesResult} from '../../../shared/favorites.ts';
+import {TvMazeError} from '../lib/tvmaze/index.ts';
+import {createCorsPreflight} from '../middleware/cors/createCorsPreflight.ts';
+import {getRequestSession} from '../auth/getRequestSession.ts';
+import type {FavoriteResult, FavoritesResult} from '#/shared/favorites.ts';
 import {favoritesPresenter} from './favoritesPresenter.ts';
+import {parsePositiveInteger} from '../lib/numbers/parsePositiveInteger.ts';
 
 interface OwnerLocals {
     ownerId: string;
@@ -9,9 +12,14 @@ interface OwnerLocals {
 
 export const favoritesRouter = Router();
 
+favoritesRouter.use(createCorsPreflight({
+    methods: ['GET', 'PUT', 'DELETE'],
+    headers: ['Authorization'],
+}));
+
 favoritesRouter.use<unknown, unknown, unknown, unknown, OwnerLocals>((req, res, next) => {
     res.set('Cache-Control', 'no-store');
-    const session = getSession(req);
+    const session = getRequestSession(req);
 
     if (!session) {
         res.status(401).json({error: 'Login required'});
@@ -24,14 +32,15 @@ favoritesRouter.use<unknown, unknown, unknown, unknown, OwnerLocals>((req, res, 
 });
 
 favoritesRouter.param('showId', (_req, res, next, value: string) => {
-    const showId = Number(value);
+    const showId = parsePositiveInteger(value);
 
-    if (!/^\d+$/.test(value) || !Number.isSafeInteger(showId) || showId < 1) {
+    if (showId === null) {
         res.status(400).json({error: 'Invalid show ID'});
 
         return;
     }
 
+    res.locals.showId = showId;
     next();
 });
 
@@ -39,12 +48,14 @@ favoritesRouter.get<unknown, FavoritesResult, unknown, unknown, OwnerLocals>('/'
     res.json(favoritesPresenter.list(res.locals.ownerId));
 });
 
-type ShowParams = {showId: string};
+interface ShowLocals extends OwnerLocals {
+    showId: number;
+}
+
 type MutationResult = FavoriteResult | {error: string};
 
-favoritesRouter.put<ShowParams, MutationResult, unknown, unknown, OwnerLocals>('/:showId', async (req, res) => {
-    const {ownerId} = res.locals;
-    const showId = Number(req.params.showId);
+favoritesRouter.put<unknown, MutationResult, unknown, unknown, ShowLocals>('/:showId', async (_req, res) => {
+    const {ownerId, showId} = res.locals;
 
     try {
         const result = await favoritesPresenter.add(ownerId, showId);
@@ -56,12 +67,16 @@ favoritesRouter.put<ShowParams, MutationResult, unknown, unknown, OwnerLocals>('
         }
 
         res.status(result.created ? 201 : 200).json({item: result.item});
-    } catch {
+    } catch (error) {
+        if (!(error instanceof TvMazeError)) {
+            throw error;
+        }
+
         res.status(502).json({error: 'Unable to load show'});
     }
 });
 
-favoritesRouter.delete<ShowParams, never, unknown, unknown, OwnerLocals>('/:showId', (req, res) => {
-    favoritesPresenter.remove(res.locals.ownerId, Number(req.params.showId));
+favoritesRouter.delete<unknown, never, unknown, unknown, ShowLocals>('/:showId', (_req, res) => {
+    favoritesPresenter.remove(res.locals.ownerId, res.locals.showId);
     res.status(204).end();
 });

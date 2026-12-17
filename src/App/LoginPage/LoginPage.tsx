@@ -3,7 +3,11 @@ import {useLoginPage} from './logic/useLoginPage';
 import styles from './LoginPage.module.css';
 
 export function LoginPage() {
-    const {isLoggedIn, redirectTo, isSubmitting, error, handleSubmit} = useLoginPage();
+    const {isRestoringSession, isLoggedIn, redirectTo, isSubmitting, error, handleEdit, flush, handleSubmit} = useLoginPage();
+
+    if (isRestoringSession) {
+        return <main><p role="status">Restoring session…</p></main>;
+    }
 
     if (isLoggedIn) {
         return <Navigate to={redirectTo} replace />;
@@ -15,7 +19,17 @@ export function LoginPage() {
 
             <form className={styles.form} onSubmit={handleSubmit}>
                 <label htmlFor="login-email">Email</label>
-                <input id="login-email" name="email" type="email" autoComplete="email" required maxLength={254} />
+
+                <input
+                    id="login-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    maxLength={254}
+                    onChange={handleEdit}
+                    onBlur={flush}
+                />
 
                 <button type="submit" disabled={isSubmitting}>
                     Log in

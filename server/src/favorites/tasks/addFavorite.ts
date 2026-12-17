@@ -1,4 +1,4 @@
-import {getTvMazeShow} from '../../tvmaze/getTvMazeShow.ts';
+import {getTvMazeShow} from '../../lib/tvmaze/index.ts';
 import {favoritesStore} from '../favoritesStore.ts';
 
 export async function addFavorite(ownerId: string, showId: number) {

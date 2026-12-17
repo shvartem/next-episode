@@ -1,4 +1,4 @@
-import {favoritesRepository} from '~/api';
+import {favoritesRepository} from '~/lib/backend';
 import {useFavoritesStore} from '~/stores/favoritesStore';
 import {useSessionStore} from '~/stores/sessionStore';
 

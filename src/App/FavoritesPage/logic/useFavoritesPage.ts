@@ -4,10 +4,12 @@ import {createPath, useLocation} from 'react-router';
 import {toggleFavoriteWithToast} from '../../handlers/updateFavoriteWithToast';
 import {useSessionStore} from '~/stores/sessionStore';
 import {useFavoritesStore} from '~/stores/favoritesStore';
+import {mergeFavoriteItems} from './utils/mergeFavoriteItems';
 
 export const useFavoritesPage = () => {
     const loginState = {returnTo: createPath(useLocation())};
-    const session = useSessionStore((state) => state.session);
+    const token = useSessionStore((state) => state.session?.token);
+    const isRestoringSession = useSessionStore((state) => state.isRestoringSession);
 
     const items = useFavoritesStore((state) => state.items);
 
@@ -15,24 +17,20 @@ export const useFavoritesPage = () => {
 
     const loadError = loadFailed ? 'Could not load favorites. Refresh the page to try again.' : null;
 
-    const [snapshot, setSnapshot] = useState(() => ({session, items}));
+    const [snapshot, setSnapshot] = useState(() => ({token, items}));
 
-    if (snapshot.session !== session || (snapshot.items === null && items !== null)) {
-        setSnapshot({session, items});
+    if (snapshot.token !== token || (snapshot.items === null && items !== null)) {
+        setSnapshot({token, items});
     }
 
-    const initialItems = snapshot.session === session ? snapshot.items : items;
-    const visibleItems = new Map((initialItems ?? []).map((item) => [item.id, item]));
-
-    for (const item of items ?? []) {
-        visibleItems.set(item.id, item);
-    }
+    const initialItems = snapshot.token === token ? snapshot.items : items;
 
     return {
         onFavoriteClick: toggleFavoriteWithToast,
-        isLoggedIn: session !== null,
+        isRestoringSession,
+        isLoggedIn: token !== undefined,
         loginState,
-        items: Array.from(visibleItems.values()),
+        items: mergeFavoriteItems(initialItems, items),
         isLoading: items === null && !loadFailed,
         loadError,
     };

@@ -1,4 +1,4 @@
-import type {Show} from '../../../shared/shows.ts';
+import type {Show} from '#/shared/shows.ts';
 
 type FavoriteCollection = Readonly<Partial<Record<number, Show>>>;
 

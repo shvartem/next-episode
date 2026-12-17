@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {searchTvMaze} from '../src/tvmaze/searchTvMaze.ts';
+import {searchTvMaze} from '../src/lib/tvmaze/index.ts';
 import {presentShows} from '../src/shows/showsPresenter.ts';
+import {show, tvMazeShow} from './favoriteShowFixture.ts';
 import {setupTestServer} from './setupTestServer.ts';
 
 const apiUrl = setupTestServer();
@@ -33,9 +34,18 @@ test('failed TVmaze requests can be retried immediately', async t => {
     assert.equal(fetchMock.mock.callCount(), 2);
 });
 
+test('invalid TVmaze shows are rejected before caching and can be retried', async t => {
+    const upstream = t.mock.method(globalThis, 'fetch', async () => Response.json([{show: tvMazeShow}]));
+    upstream.mock.mockImplementationOnce(async () => Response.json([{show: {...tvMazeShow, genres: null}}]));
+
+    await assert.rejects(searchTvMaze('invalid genres'), /invalid show data/);
+    assert.deepEqual(await searchTvMaze('invalid genres'), [show]);
+    assert.equal(upstream.mock.callCount(), 2);
+});
+
 test('genre and page changes reuse one search and keep counts from the full result', async t => {
     const data = ['Echo', 'Delta', 'Charlie', 'Bravo', 'Alpha'].map((name, id) => ({
-        show: {id, name, genres: [id === 0 ? 'Comedy' : 'Drama'], rating: {average: null}},
+        show: {...tvMazeShow, id: id + 1, name, genres: [id === 0 ? 'Comedy' : 'Drama'], rating: {average: null}},
     }));
     const fetchMock = t.mock.method(globalThis, 'fetch', async () => Response.json(data));
     await presentShows({q: 'series', genre: null, page: 1});

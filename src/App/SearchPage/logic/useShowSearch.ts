@@ -1,9 +1,11 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
-import type {SearchQuery} from '~/api';
+import type {SearchQuery} from '#/shared/shows';
 import type {SearchResponse} from '../types';
 import {searchShows} from './tasks/searchShows';
+import {getSearchErrorMessage} from './utils/getSearchErrorMessage';
+import {isSameSearchQuery} from './utils/isSameSearchQuery';
 
-export const useShowSearch = ({q, genre, page}: SearchQuery) => {
+export const useShowSearch = (query: SearchQuery) => {
     const [response, setResponse] = useState<SearchResponse | null>(null);
     const request = useRef<AbortController | null>(null);
 
@@ -41,13 +43,13 @@ export const useShowSearch = ({q, genre, page}: SearchQuery) => {
 
             setResponse(error === null
                 ? {query: nextQuery, result, isLoading: false}
-                : {query: nextQuery, error: error.message, isLoading: false});
+                : {query: nextQuery, error: getSearchErrorMessage(error), isLoading: false});
         },
         [clearSearch],
     );
 
     const currentResponse =
-        response?.query.q === q && response.query.genre === genre && response.query.page === page ? response : null;
+        response && isSameSearchQuery(response.query, query) ? response : null;
 
     return {
         runSearch,

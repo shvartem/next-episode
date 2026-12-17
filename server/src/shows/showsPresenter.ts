@@ -1,11 +1,9 @@
-import type {SearchQuery, SearchResult} from '../../../shared/shows.ts';
-import {searchTvMaze} from '../tvmaze/searchTvMaze.ts';
-import {searchShows} from './tasks/searchShows.ts';
+import type {SearchQuery, SearchResult} from '#/shared/shows.ts';
+import {searchShows} from './tasks/searchShows/index.ts';
+import {formatGenres} from './utils/formatGenres.ts';
 
 export async function presentShows(query: SearchQuery): Promise<SearchResult> {
-    const {counts, ...page} = await searchShows(query, searchTvMaze);
-    const genres = [...counts].map(([name, count]) => ({name, count}))
-        .toSorted((a, b) => a.name.localeCompare(b.name));
+    const {counts, ...page} = await searchShows(query);
 
-    return {...page, genres};
+    return {...page, genres: formatGenres(counts)};
 }

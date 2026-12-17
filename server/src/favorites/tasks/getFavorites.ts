@@ -1,5 +1,5 @@
-import type {FavoritesResult} from '../../../../shared/favorites.ts';
-import type {Show} from '../../../../shared/shows.ts';
+import type {FavoritesResult} from '#/shared/favorites.ts';
+import type {Show} from '#/shared/shows.ts';
 import {favoritesStore} from '../favoritesStore.ts';
 
 function toFavoritesResult(items: Show[]): FavoritesResult {

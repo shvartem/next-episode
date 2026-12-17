@@ -1,38 +1,28 @@
+import {analyticsRouter} from './analytics/analyticsRouter.ts';
 import express from 'express';
 import {authRouter} from './auth/authRouter.ts';
+import {eventsRouter} from './events/eventsRouter.ts';
 import {favoritesRouter} from './favorites/favoritesRouter.ts';
-import {logRequest} from './logRequest.ts';
+import {featureFlagsRouter} from './featureFlags/featureFlagsRouter.ts';
+import {setCorsOrigin} from './middleware/cors/setCorsOrigin.ts';
+import {handleError} from './middleware/handleError.ts';
+import {logRequest} from './middleware/logRequest/logRequest.ts';
 import {showsRouter} from './shows/showsRouter.ts';
 
 export const app = express();
 
 app.use(logRequest);
+app.use('/api', setCorsOrigin);
 
-app.use('/api', (_req, res, next) => {
-    res.set('Access-Control-Allow-Origin', 'https://shvartem.github.io');
-    next();
-}, showsRouter);
+app.use('/api/shows', showsRouter);
+app.use('/api/analytics', analyticsRouter);
+app.use('/api/events', eventsRouter);
+app.use('/api/feature-flags', featureFlagsRouter);
+app.use('/api/session', authRouter);
+app.use('/api/favorites', favoritesRouter);
 
-app.use('/api/session', (req, res, next) => {
-    if (req.method === 'OPTIONS' && req.get('Access-Control-Request-Method')) {
-        res.set('Access-Control-Allow-Methods', 'GET, POST, DELETE');
-        res.set('Access-Control-Allow-Headers', 'Authorization, Content-Type');
-        res.status(204).end();
+app.use('/api', (_req, res) => {
+    res.status(404).json({error: 'Not found'});
+});
 
-        return;
-    }
-
-    next();
-}, authRouter);
-
-app.use('/api/favorites', (req, res, next) => {
-    if (req.method === 'OPTIONS' && req.get('Access-Control-Request-Method')) {
-        res.set('Access-Control-Allow-Methods', 'GET, PUT, DELETE');
-        res.set('Access-Control-Allow-Headers', 'Authorization');
-        res.status(204).end();
-
-        return;
-    }
-
-    next();
-}, favoritesRouter);
+app.use(handleError);

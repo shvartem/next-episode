@@ -1,7 +1,16 @@
+import {track} from '~/lib/analytics';
 import type {Props} from '../types';
 
 export const useGenreFilter = (props: Props) => {
     const {genres, totalCount, selectedGenre, onChange} = props;
+
+    const changeGenre = (to: string | null) => {
+        if (selectedGenre !== to) {
+            track({name: 'genre_changed', properties: {from: selectedGenre, to}});
+        }
+
+        onChange(to);
+    };
 
     const chips = genres.map((genre) => {
         const isSelected = genre.name === selectedGenre;
@@ -10,7 +19,7 @@ export const useGenreFilter = (props: Props) => {
             name: genre.name,
             count: genre.count,
             isSelected,
-            handleClick: () => onChange(isSelected ? null : genre.name),
+            handleClick: () => changeGenre(isSelected ? null : genre.name),
         };
     });
 
@@ -18,7 +27,7 @@ export const useGenreFilter = (props: Props) => {
         isVisible: genres.length > 0,
         totalCount,
         isAllSelected: selectedGenre === null,
-        handleReset: () => onChange(null),
+        handleReset: () => changeGenre(null),
         chips,
     };
 };

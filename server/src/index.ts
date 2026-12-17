@@ -1,5 +1,5 @@
 import {app} from './app.ts';
-import {log} from './log.ts';
+import {log} from './lib/logger/log.ts';
 
 const port = Number(process.env.PORT ?? 3001);
 

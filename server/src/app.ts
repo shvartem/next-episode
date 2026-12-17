@@ -21,4 +21,8 @@ app.use('/api/feature-flags', featureFlagsRouter);
 app.use('/api/session', authRouter);
 app.use('/api/favorites', favoritesRouter);
 
+app.use('/api', (_req, res) => {
+    res.status(404).json({error: 'Not found'});
+});
+
 app.use(handleError);

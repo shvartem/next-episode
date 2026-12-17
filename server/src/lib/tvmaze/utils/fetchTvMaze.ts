@@ -12,11 +12,15 @@ export async function fetchTvMaze(url: string | URL, options?: {allowNotFound: b
         throw new TvMazeError('TVmaze request failed', {cause});
     }
 
-    if (options?.allowNotFound && response.status === 404) {
-        return undefined;
-    }
-
     if (!response.ok) {
+        await response.body?.cancel().catch(() => {
+            // Сбой при отмене чтения не меняет обработку HTTP-статуса.
+        });
+
+        if (options?.allowNotFound && response.status === 404) {
+            return undefined;
+        }
+
         throw new TvMazeError(`TVmaze returned ${response.status}`);
     }
 
